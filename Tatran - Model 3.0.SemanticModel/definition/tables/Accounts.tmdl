@@ -1,0 +1,46 @@
+table Accounts
+	lineageTag: ba0cc2d2-f84f-4f63-8bba-61f312b6c511
+
+	column 'Account Id'
+		dataType: string
+		lineageTag: 4c8484c5-4b04-43f8-b15c-5a8b6b9ce00b
+		summarizeBy: none
+		sourceColumn: Account Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Name'
+		dataType: string
+		lineageTag: 57f2f108-32f5-40db-8123-9fca09b649ce
+		summarizeBy: none
+		sourceColumn: Account Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Map'
+		dataType: string
+		lineageTag: eedce162-63a8-4240-a87d-71f9ec7de593
+		summarizeBy: none
+		sourceColumn: Account Map
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Accounts = m
+		mode: import
+		queryGroup: Accounting
+		source =
+				let
+				    Source = Journal,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Account Id"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Sorted Rows" = Table.Sort(#"Removed Duplicates",{{"Account Id", Order.Ascending}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Sorted Rows", {"Account Id"}, #"2025 TB", {"Account Id"}, "2025 TB", JoinKind.LeftOuter),
+				    #"Expanded 2025 TB" = Table.ExpandTableColumn(#"Merged Queries", "2025 TB", {"Account Name"}, {"Account Name"}),
+				    #"Inserted First Characters" = Table.AddColumn(#"Expanded 2025 TB", "Account Map", each Text.Start([Account Id], 3), type text)
+				in
+				    #"Inserted First Characters"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

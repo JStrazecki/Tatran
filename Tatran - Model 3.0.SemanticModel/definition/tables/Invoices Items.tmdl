@@ -1,0 +1,657 @@
+/// _AI: Fact Table: Detailed list of invoice items sold with relationship to Invoice data
+table 'Invoices Items'
+	lineageTag: f2ec4e27-84e2-42fa-99a1-196925ba47dc
+
+	column invoice_id
+		dataType: string
+		lineageTag: f2b4f0a8-39a0-4238-aaab-92ee43fade80
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: string
+		isHidden
+		lineageTag: 9f63500d-8877-4679-a197-81d905e39c8a
+		summarizeBy: none
+		sourceColumn: item_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_id
+		dataType: string
+		isHidden
+		lineageTag: 59b0798d-7d7f-4020-856a-3a19866a8916
+		summarizeBy: none
+		sourceColumn: user_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_profile_id
+		dataType: string
+		isHidden
+		lineageTag: a85f534f-d721-4c3c-a9ac-d4b9c1300945
+		summarizeBy: none
+		sourceColumn: user_profile_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_item_id
+		dataType: string
+		isHidden
+		lineageTag: 9db42354-985d-41e7-ae0d-72076718c8bb
+		summarizeBy: none
+		sourceColumn: stock_item_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice item name
+	column name
+		dataType: string
+		lineageTag: 10432864-fb48-45af-9e8c-aa2e7ca03e77
+		summarizeBy: none
+		sourceColumn: name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice item description
+	column description
+		dataType: string
+		lineageTag: d17e075d-bd1d-401c-85ee-e05d52227d24
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		isHidden
+		lineageTag: 137c196a-81c7-4178-8c89-0b94c16be0eb
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit
+		dataType: string
+		isHidden
+		lineageTag: d46c406b-0409-4677-8b29-d2232605d028
+		summarizeBy: none
+		sourceColumn: unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		isHidden
+		lineageTag: ba961216-896a-4863-bd2f-3a6ec2008bc3
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax
+		dataType: double
+		isHidden
+		lineageTag: a9be2898-c788-4779-a58b-c6da6a5ac7eb
+		summarizeBy: sum
+		sourceColumn: tax
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax_deposit
+		dataType: double
+		isHidden
+		lineageTag: de40ec76-4605-4f64-b145-0e91d9b1f5fc
+		summarizeBy: sum
+		sourceColumn: tax_deposit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// _AI: Discount applied in % - mostly rebates to distributors
+	column discount
+		dataType: double
+		lineageTag: 51a7e27c-8def-45fa-9dd4-c004bc530b81
+		summarizeBy: sum
+		sourceColumn: discount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_description
+		dataType: string
+		isHidden
+		lineageTag: 7a724b51-016c-4d3d-b551-c84fe4900bf6
+		summarizeBy: none
+		sourceColumn: discount_description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordernum
+		dataType: int64
+		formatString: 0
+		lineageTag: 65cf210c-13cf-4969-b685-f47efb1b622f
+		summarizeBy: sum
+		sourceColumn: ordernum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column hide_in_autocomplete
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6545a58f-4a8e-4074-b4c3-0e37818e36a5
+		summarizeBy: none
+		sourceColumn: hide_in_autocomplete
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price_discount
+		dataType: double
+		isHidden
+		lineageTag: 007e5a87-21a7-48c5-9092-df6bdeb96e4a
+		summarizeBy: sum
+		sourceColumn: unit_price_discount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_price
+		dataType: double
+		isHidden
+		lineageTag: d82fc069-b1ed-47e3-b529-78979f20b86a
+		summarizeBy: sum
+		sourceColumn: item_price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_price_no_discount
+		dataType: double
+		isHidden
+		lineageTag: 5d05fa06-1bff-4f22-9a26-cee8d97fae14
+		summarizeBy: sum
+		sourceColumn: item_price_no_discount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_no_vat
+		dataType: double
+		isHidden
+		lineageTag: 54887871-218b-428e-9e7e-3565e64f3dd5
+		summarizeBy: sum
+		sourceColumn: discount_no_vat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_with_vat
+		dataType: double
+		isHidden
+		lineageTag: 7f705041-50f9-4b31-9923-4a2c06363448
+		summarizeBy: sum
+		sourceColumn: discount_with_vat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_with_vat_total
+		dataType: double
+		isHidden
+		lineageTag: 45ba58e2-8d1b-4c04-b3e0-df30be7a7457
+		summarizeBy: sum
+		sourceColumn: discount_with_vat_total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_no_vat_total
+		dataType: double
+		isHidden
+		lineageTag: 9a68d498-bc0f-45f8-a46a-d83d51830e9f
+		summarizeBy: sum
+		sourceColumn: discount_no_vat_total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_price_vat
+		dataType: double
+		isHidden
+		lineageTag: a841f0f1-ec5f-42e7-b2eb-568ef69ec6bb
+		summarizeBy: sum
+		sourceColumn: unit_price_vat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_price_vat_no_discount
+		dataType: double
+		isHidden
+		lineageTag: 266ffa4d-b0c3-430d-a3a0-6b25b8ee194d
+		summarizeBy: sum
+		sourceColumn: unit_price_vat_no_discount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_price_vat
+		dataType: double
+		isHidden
+		lineageTag: 838244a6-1fe4-4ca9-aad7-ac7f629b08cf
+		summarizeBy: sum
+		sourceColumn: item_price_vat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_price_vat_no_discount
+		dataType: double
+		isHidden
+		lineageTag: ddfc8f2d-be98-4858-9f9a-d7605f7f3485
+		summarizeBy: sum
+		sourceColumn: item_price_vat_no_discount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_price_vat_check
+		dataType: double
+		isHidden
+		lineageTag: ad41914f-8d23-456f-b739-8833f7e19ad3
+		summarizeBy: sum
+		sourceColumn: item_price_vat_check
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column type
+		dataType: string
+		lineageTag: 76734e3d-6b11-4950-a29f-53000592c276
+		summarizeBy: none
+		sourceColumn: type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// secondary alternative Item Id after SKU generated from item name
+	column rawname
+		dataType: string
+		lineageTag: 8e6d6352-c3e5-408b-8650-c8b08c850b79
+		summarizeBy: none
+		sourceColumn: rawname
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Items SKU.sku'
+		dataType: string
+		isHidden
+		lineageTag: 76fb7729-d7e6-457a-bc40-717a816d71dd
+		summarizeBy: none
+		sourceColumn: Items SKU.sku
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Item Type - Core product classification, also includes the items missing in the ITEMS Dimensional table
+	column 'Item Type'
+		dataType: string
+		lineageTag: 25a83e0d-49df-4112-a4b5-213bdfb3e7f8
+		summarizeBy: none
+		sourceColumn: Item Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice Items multiplier and consideration of invoice for revenue classification
+	column Multiplier
+		dataType: double
+		lineageTag: fd319323-e786-4b00-ae8d-6becc044e90f
+		summarizeBy: sum
+		sourceColumn: Multiplier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// quantity of items sold reflecting multiplier
+	column Qty
+		dataType: double
+		lineageTag: 5b81d401-00ea-4b9e-9ffe-32f5d7eb6831
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		lineageTag: eb88a2a4-8d9e-48d2-a574-e840d2c3d1a3
+		summarizeBy: none
+		sourceColumn: Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_rate
+		dataType: double
+		isHidden
+		lineageTag: 5b290f81-9bb2-405e-a190-6b3fc7c50441
+		summarizeBy: sum
+		sourceColumn: exchange_rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column country_exchange_rate
+		dataType: double
+		isHidden
+		lineageTag: 790818ca-e939-4c28-b27a-f5f1491e876d
+		summarizeBy: sum
+		sourceColumn: country_exchange_rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Revenue Gross'
+		dataType: double
+		lineageTag: e03b8c44-8ed3-41e4-bdd5-8f3fbb820d81
+		summarizeBy: sum
+		sourceColumn: Revenue Gross
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Item revenue after discounts and rebates in EUR (reporting currency)
+	column 'Revenue Net'
+		dataType: double
+		lineageTag: c62fee78-9340-445b-991b-4357da0e5e0d
+		summarizeBy: sum
+		sourceColumn: Revenue Net
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Item revenue before discounts and rebates in invoice currency 
+	column 'Revenue Gross LC'
+		dataType: double
+		lineageTag: 9a3fc36a-e7df-4036-8ca9-0103def7dbcc
+		summarizeBy: sum
+		sourceColumn: Revenue Gross LC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Item revenue after discounts and rebates in invoice currency 
+	column 'Revenue Net LC'
+		dataType: double
+		lineageTag: 8670276b-b5c1-4432-80e4-d275c07673ea
+		summarizeBy: sum
+		sourceColumn: Revenue Net LC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// _AI: KEY ITEM ID = SKU or ISIN
+	column 'sku full'
+		dataType: string
+		lineageTag: 8f417c1b-fff1-4826-914c-ec11ccab5365
+		summarizeBy: none
+		sourceColumn: sku full
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Author = related(Items[Author])
+		lineageTag: c996eb1f-35c5-4258-a781-e4294090ddbb
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Commission'
+		dataType: double
+		lineageTag: a380b312-ac92-416f-af77-71969f8104c0
+		summarizeBy: sum
+		sourceColumn: % Commission
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Production Cost per Unit'
+		dataType: double
+		lineageTag: ba32c3fa-0da7-44a8-9878-ff25b7419081
+		summarizeBy: sum
+		sourceColumn: Production Cost per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Production'
+		dataType: double
+		lineageTag: 9dab2564-5526-468b-b517-43ed353363ae
+		summarizeBy: sum
+		sourceColumn: Cost Production
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Commission'
+		dataType: double
+		lineageTag: dab7303d-95a6-41d2-acc4-022a5976890a
+		summarizeBy: sum
+		sourceColumn: Cost Commission
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Total'
+		dataType: double
+		lineageTag: c64a2c40-332f-4560-a7f9-f79ca14fb01f
+		summarizeBy: sum
+		sourceColumn: Cost Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Profit Net'
+		dataType: double
+		lineageTag: 3e9346cc-f70f-4ca6-92ca-29bccadc9f59
+		summarizeBy: sum
+		sourceColumn: Profit Net
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Production Cost per Unit EUR'
+		dataType: double
+		lineageTag: a9e87683-5e44-4971-970b-50f8c917bf57
+		summarizeBy: sum
+		sourceColumn: Production Cost per Unit EUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sku
+		dataType: string
+		lineageTag: cb7c4aed-d438-4d51-983a-8ad711e79177
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Invoices Items' = m
+		mode: import
+		queryGroup: SQL
+		source =
+				let
+				
+				    tableSK = Sql.Database(#"Server", #"Client"),
+				    sfa_invoices1 = tableSK{[Schema="sfa",Item="invoices"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(sfa_invoices1,{ {"invoice_currency", "Currency"}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"id", "type", "Currency", "exchange_rate", "country_exchange_rate", "InvoiceItem"}),
+				
+				    #"Parsed JSON" = Table.TransformColumns(#"Removed Other Columns",{{"InvoiceItem", Json.Document}}),
+				    #"Expanded InvoiceItem" = Table.ExpandListColumn(#"Parsed JSON", "InvoiceItem"),
+				    #"Expanded InvoiceItem1" = Table.ExpandRecordColumn(#"Expanded InvoiceItem", "InvoiceItem", {"id", "user_id", "user_profile_id", "stock_item_id", "name", "description", "sku", "quantity", "unit", "unit_price", "tax", "tax_deposit", "discount", "discount_description", "ordernum", "hide_in_autocomplete", "unit_price_discount", "item_price", "item_price_no_discount", "discount_no_vat", "discount_with_vat", "discount_with_vat_total", "discount_no_vat_total", "unit_price_vat", "unit_price_vat_no_discount", "item_price_vat", "item_price_vat_no_discount", "item_price_vat_check"}, {"id.1", "user_id", "user_profile_id", "stock_item_id", "name", "description", "sku", "quantity", "unit", "unit_price", "tax", "tax_deposit", "discount", "discount_description", "ordernum", "hide_in_autocomplete", "unit_price_discount", "item_price", "item_price_no_discount", "discount_no_vat", "discount_with_vat", "discount_with_vat_total", "discount_no_vat_total", "unit_price_vat", "unit_price_vat_no_discount", "item_price_vat", "item_price_vat_no_discount", "item_price_vat_check"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Expanded InvoiceItem1",{{"id.1", "item_id"}, {"id", "invoice_id"}}),
+				    #"Appended Query" = Table.Combine({#"Renamed Columns2", #"Invoices Items MRP"}),
+				    #"Added Custom" = Table.AddColumn(#"Appended Query", "rawname", each fxRawname([name])),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"invoice_id", type text}, {"item_id", type text}, {"user_id", type text}, {"user_profile_id", type text}, {"stock_item_id", type text}, {"name", type text}, {"description", type text}, {"sku", type text}, {"unit", type text}, {"quantity", type number}, {"unit_price", type number}, {"tax", type number}, {"tax_deposit", type number}, {"discount", type number}, {"unit_price_discount", type number}, {"item_price", type number}, {"item_price_no_discount", type number}, {"discount_no_vat", type number}, {"discount_with_vat", type number}, {"discount_with_vat_total", type number}, {"discount_no_vat_total", type number}, {"unit_price_vat", type number}, {"unit_price_vat_no_discount", type number}, {"item_price_vat", type number}, {"item_price_vat_no_discount", type number}, {"item_price_vat_check", type number}, {"discount_description", type text}, {"ordernum", Int64.Type}, {"hide_in_autocomplete", type logical}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"rawname"}, #"Items Registry Stock", {"rawname"}, "Items SKU", JoinKind.LeftOuter),
+				    #"Expanded Items SKU" = Table.ExpandTableColumn(#"Merged Queries", "Items SKU", {"sku"}, {"Items SKU.sku"}),
+				    #"Inserted Text After Delimiter" = Table.AddColumn(#"Expanded Items SKU", "SKU Desc", each if [sku] <> null then [sku] else if Text.Length([description]) > 6 and Text.Start([description],5) = "SKU: " then Text.AfterDelimiter([description], "SKU: ") else if Text.Contains([name],"Knižný balíček") then [description] else if Text.Contains([description],"Kuriér") then "Shipping" else if Text.Contains([description],"Kurier") then "Shipping" else if Text.Contains([description],"Packeta") then "Shipping" else if Text.Contains([name],"Daňový doklad k prijatej platbe") then "Shipping" else if Text.Contains([name],"Uhradené zálohou") then "Shipping" else if Text.Contains([name],"Kuriér") then "Shipping" else if Text.Contains([description],"Poplatok") then "Shipping" else if Text.Contains([description],"Poplatek") then "Shipping" else if Text.Contains([description],"Zľava") then "Discount" else if Text.Contains([name],"Uplatnená darčeková poukážka") then "Discount" else if Text.Contains([name],"Zaokrúhlen") then "Discount" else if Text.Contains([name],"Doprav") then "Shipping" else if Text.Contains([name],"odber") then "Shipping" else if Text.Contains([name],"Dobierka") then "Shipping" else if Text.Contains([name],"a balné") then "Shipping" else if Text.Contains([name],"Predaj elektronických kníh") then "Ebooks" else if Text.Contains([name],"Predaj e-bookov") then "Ebooks" else if Text.Contains([name],"PRedaj elektronických kníh") then "Ebooks" else if Text.Contains([name],"Download") then "Ebooks" else if [name] = "CD" then "Other" else if Text.Contains([name],"Reklamná a propagačná činnosť") then "Other" else if Text.Contains([name],"Marketingová promo kampaň") then "Other" else if [description] <> null and [description] <> "" and fxIsDigits([description]) then [description] else if [description] <> null and [description] <> "" and fxIsDigits(Text.Start([description],13)) then [description] else [Items SKU.sku]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Text After Delimiter",{"sku"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"SKU Desc", "sku"}}),
+				    #"Invoked Custom Function" = Table.AddColumn(#"Renamed Columns1", "sku new", each fxClean([sku])),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Invoked Custom Function",{"sku"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Removed Columns1",{{"sku new", "sku"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns3", "Item Type", each if [sku] = "Shipping" then "Shipping" else if Text.Contains([name],"Knižný balíček") then "Bundles" else if [sku] = "Discount" then "Discount" else if [sku] = "Ebooks" then "Ebooks" else if Text.End([sku],1) = "e" then "Ebooks" else if Text.Length([sku]) = 16 then "Books Limit" else if [sku] = "Other" then "Other" else if [sku] <> null then "Books" else "Other"),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Added Conditional Column", "Multiplier", each if [type] = "cancel" then -1 else if [type] = "proforma" then 0 else 1),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"Multiplier", type number}, {"sku", type text}, {"Item Type", type text}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type2", "Qty", each [quantity]*[Multiplier]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom1",{{"Qty", type number}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type1", "Revenue Gross LC", each if [quantity] = 0 or [quantity] = null then [unit_price]*[Multiplier] else [quantity]*[unit_price]),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "Revenue Net LC", each Number.Round([Revenue Gross LC]*(1-Value.Divide([discount],100)),2)),
+				    #"Added Custom4" = Table.AddColumn(#"Added Custom3", "Revenue Gross", each Number.Round(Value.Divide([Revenue Gross LC],[exchange_rate]),2)),
+				    #"Added Custom5" = Table.AddColumn(#"Added Custom4", "Revenue Net", each Number.Round(Value.Divide([Revenue Net LC],[exchange_rate]),2)),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Custom5",{{"Revenue Gross", type number}, {"Revenue Net", type number}, {"Revenue Gross LC", type number}, {"Revenue Net LC", type number}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type4",null,"Other",Replacer.ReplaceValue,{"sku"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Replaced Value", {"sku"}, #"Items Pricing", {"sku"}, "Items Pricing", JoinKind.LeftOuter),
+				    #"Expanded Items Pricing" = Table.ExpandTableColumn(#"Merged Queries1", "Items Pricing", {"% Commission", "Production Cost per Unit", "Production Cost per Unit EUR"}, {"% Commission", "Production Cost per Unit", "Production Cost per Unit EUR"}),
+				    #"Added Custom6" = Table.AddColumn(#"Expanded Items Pricing", "Cost Production", each if [Item Type] <> "Books" then 0 else [quantity]*[Production Cost per Unit EUR]*[Multiplier]*-1),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom6",{{"Cost Production", type number}}),
+				    #"Added Custom7" = Table.AddColumn(#"Changed Type3", "Cost Commission", each if [Item Type] <> "Books" then 0 else [Revenue Net] * [#"% Commission"] * [Multiplier] * -1),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Custom7",{{"Cost Commission", type number}}),
+				    #"Added Custom8" = Table.AddColumn(#"Changed Type5", "Cost Total", each [Cost Production] + [Cost Commission]),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Added Custom8",{{"Cost Total", type number}}),
+				    #"Added Custom9" = Table.AddColumn(#"Changed Type6", "Profit Net", each [Revenue Net]-[Cost Total]),
+				    #"Changed Type7" = Table.TransformColumnTypes(#"Added Custom9",{{"Profit Net", type number}}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Changed Type7",{{"sku", "sku full"}}),
+				    #"Inserted First Characters" = Table.AddColumn(#"Renamed Columns4", "sku", each Text.Start([sku full], 13), type text)
+				in
+				    #"Inserted First Characters"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

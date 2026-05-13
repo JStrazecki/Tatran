@@ -1,0 +1,570 @@
+table Expenses
+	lineageTag: dd4267aa-3b77-4a1f-9043-9fbc9538d5fc
+
+	column id
+		dataType: string
+		lineageTag: 1a0b0c9b-4df3-4bc5-a04d-660cd00e9073
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_id
+		dataType: string
+		lineageTag: 565ebb4d-fa4d-4660-a821-50028bfaf164
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_profile_id
+		dataType: string
+		lineageTag: 10d4a3bf-c649-4b01-8e4c-52078eab786b
+		summarizeBy: none
+		sourceColumn: user_profile_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_id
+		dataType: string
+		lineageTag: 328318b4-cc89-4174-89d2-cda7bb115fdf
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: string
+		lineageTag: 538e1cf3-58df-4a62-a6a6-9afc4b4f6457
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sequence_id
+		dataType: string
+		lineageTag: 59abdcfc-963b-4854-adce-9235c3175a74
+		summarizeBy: none
+		sourceColumn: sequence_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column number
+		dataType: string
+		lineageTag: 679cc4f5-d453-4ae4-8d44-7124d863b2a6
+		summarizeBy: none
+		sourceColumn: number
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 0f3569be-acbb-4b00-b661-3a7eef674fd1
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 3c467541-7476-4f40-bed1-a8e98e35112a
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column variable
+		dataType: string
+		lineageTag: 79aa2736-2b1f-4c3b-a5d3-fe291f05fb8c
+		summarizeBy: none
+		sourceColumn: variable
+
+		annotation SummarizationSetBy = Automatic
+
+	column constant
+		dataType: string
+		lineageTag: 2731ad9c-b39b-41c7-b46a-13c734f0451f
+		summarizeBy: none
+		sourceColumn: constant
+
+		annotation SummarizationSetBy = Automatic
+
+	column specific
+		dataType: string
+		lineageTag: 4dee320a-cb5d-40d8-ad4c-2916c6cb76a2
+		summarizeBy: none
+		sourceColumn: specific
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount2
+		dataType: double
+		lineageTag: 1588c8aa-5a98-4f05-a5f8-c4f5437acedd
+		summarizeBy: sum
+		sourceColumn: amount2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vat2
+		dataType: double
+		lineageTag: 275f6f71-f9c2-4312-9de4-7cb679b70002
+		summarizeBy: sum
+		sourceColumn: vat2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount3
+		dataType: double
+		lineageTag: 13be3caf-c170-4d10-8963-3de59611c78d
+		summarizeBy: sum
+		sourceColumn: amount3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vat3
+		dataType: double
+		lineageTag: 7d6b2701-6e1d-4fec-828a-3e11e19f4fb0
+		summarizeBy: sum
+		sourceColumn: vat3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exchange_rate
+		dataType: double
+		lineageTag: 2928b69d-2a3b-4121-ae3e-a5192b8416d4
+		summarizeBy: sum
+		sourceColumn: exchange_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column country_exchange_rate
+		dataType: double
+		lineageTag: 4405858d-0b79-4c81-b88d-7a33a262d4b7
+		summarizeBy: sum
+		sourceColumn: country_exchange_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d5cfe23f-ede6-4365-9723-54523a03b94d
+		summarizeBy: none
+		sourceColumn: created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivery
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 68d359e0-1357-4a59-a1ed-689eb675ef44
+		summarizeBy: none
+		sourceColumn: delivery
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column due
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af478b8b-1040-482a-84b6-4f5172010c69
+		summarizeBy: none
+		sourceColumn: due
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column paydate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b852f2f1-fbbe-4383-9198-3c1f3a9bc4de
+		summarizeBy: none
+		sourceColumn: paydate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column paid
+		dataType: double
+		lineageTag: 4a85da86-6ae2-4cd3-9466-31b6550da5a1
+		summarizeBy: sum
+		sourceColumn: paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column paid_vat
+		dataType: double
+		lineageTag: 695523e4-fad8-41f8-ba20-6f9a080e752c
+		summarizeBy: sum
+		sourceColumn: paid_vat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_paid
+		dataType: double
+		lineageTag: 7b6ba047-70f9-4dea-8956-6aeee561455e
+		summarizeBy: sum
+		sourceColumn: amount_paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_paid_vat
+		dataType: double
+		lineageTag: 3ce81d2a-5ca5-4583-9c86-2d16a3443d6e
+		summarizeBy: sum
+		sourceColumn: amount_paid_vat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status
+		dataType: string
+		lineageTag: 0b37d1fd-dd83-48ca-b28f-910afa2c6f9f
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: b47f10db-df4f-4f4b-9c46-bb3818f7303d
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_home
+		dataType: double
+		lineageTag: b65bdbb5-8462-4636-a902-b5459d7dc92d
+		summarizeBy: sum
+		sourceColumn: amount_home
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_country_home
+		dataType: double
+		lineageTag: ffd9435d-b964-4191-860b-b7ee8097e809
+		summarizeBy: sum
+		sourceColumn: amount_country_home
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vat
+		dataType: double
+		lineageTag: 7b97b976-3654-499a-85fa-f2ae3f00e7a5
+		summarizeBy: sum
+		sourceColumn: vat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax
+		dataType: double
+		lineageTag: 15eed14b-5a4b-4afb-8fc3-7a7bc16455c7
+		summarizeBy: sum
+		sourceColumn: tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total
+		dataType: double
+		lineageTag: 516f6964-c8cb-47c1-bae7-48551f5bc7c4
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_home
+		dataType: double
+		lineageTag: bf6dec8e-ec9d-4219-ba27-22a1060f5b6c
+		summarizeBy: sum
+		sourceColumn: total_home
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_country_home
+		dataType: double
+		lineageTag: 552e2284-ee55-48df-9100-679beeba74ac
+		summarizeBy: sum
+		sourceColumn: total_country_home
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount
+		dataType: double
+		lineageTag: 314cb4d8-bbe3-456b-9e29-bd8ff53a231f
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_total
+		dataType: double
+		lineageTag: 76686d1b-2b6f-4b77-b948-8794ae1c57c8
+		summarizeBy: sum
+		sourceColumn: discount_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column currency
+		dataType: string
+		lineageTag: 5e4772bf-8be5-4647-bea2-3edf6195a6fb
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_currency
+		dataType: string
+		lineageTag: acfec9ad-b378-4fe7-bae5-8a2b01e28293
+		summarizeBy: none
+		sourceColumn: home_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment
+		dataType: string
+		lineageTag: 28d4f091-e970-4bb7-a19d-881493c9adaa
+		summarizeBy: none
+		sourceColumn: comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column modified
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e3c04560-4061-4ed9-a5b1-7f00326f4df7
+		summarizeBy: none
+		sourceColumn: modified
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column recurring
+		dataType: string
+		lineageTag: 5d4a759f-ece0-4ca3-aadb-75b397d68b28
+		summarizeBy: none
+		sourceColumn: recurring
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 791665a8-f2e4-4663-889f-d6e48c184650
+		summarizeBy: none
+		sourceColumn: taxdate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column accounting_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6b587034-b2ac-4d83-87e8-0ce774e4fa7d
+		summarizeBy: none
+		sourceColumn: accounting_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column taxable_supply
+		dataType: string
+		lineageTag: 3d1a0314-e0ff-4e48-a2ea-82c5c772ace5
+		summarizeBy: none
+		sourceColumn: taxable_supply
+
+		annotation SummarizationSetBy = Automatic
+
+	column demo
+		dataType: string
+		lineageTag: aa4a9b45-eee8-4670-a3ca-81cca6e75545
+		summarizeBy: none
+		sourceColumn: demo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tags
+		dataType: string
+		lineageTag: e7e1c5ea-9bb1-48c9-917e-85eff915548d
+		summarizeBy: none
+		sourceColumn: tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_number
+		dataType: string
+		lineageTag: aa58cdd1-fedd-4235-9b08-2d7186847d78
+		summarizeBy: none
+		sourceColumn: document_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_no
+		dataType: string
+		lineageTag: 17be539d-e7f1-473e-b663-aa85946f6282
+		summarizeBy: none
+		sourceColumn: expense_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_code
+		dataType: string
+		lineageTag: 30c127aa-fd7f-4f5f-88b2-e0d8aeb4b99c
+		summarizeBy: none
+		sourceColumn: tax_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column version
+		dataType: string
+		lineageTag: d192a46c-5ff3-49ef-b514-b125f964ee60
+		summarizeBy: none
+		sourceColumn: version
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag
+		dataType: string
+		lineageTag: 4c0138f9-b71f-4c77-ac1c-ec39cebea711
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_bank_account
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c286ad34-7654-440d-a0b3-674c1ccd6761
+		summarizeBy: none
+		sourceColumn: missing_bank_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_payable_by_tatrabanka
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 31f403e8-fb69-4ced-8080-49ff4e3a4383
+		summarizeBy: none
+		sourceColumn: is_payable_by_tatrabanka
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expense_rates
+		dataType: string
+		lineageTag: 50073941-1e57-4cac-89e8-e91fdd26bda3
+		summarizeBy: none
+		sourceColumn: Expense_rates
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpenseItem
+		dataType: string
+		lineageTag: 570f7fcc-70b0-4c2a-a5c3-a44826e83d5b
+		summarizeBy: none
+		sourceColumn: ExpenseItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Document
+		dataType: string
+		lineageTag: a696661f-14bd-4930-93e1-6767303addaf
+		summarizeBy: none
+		sourceColumn: Document
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpensePayment
+		dataType: string
+		lineageTag: c3c34694-728f-4e5e-bf17-f0ccf0f425f6
+		summarizeBy: none
+		sourceColumn: ExpensePayment
+
+		annotation SummarizationSetBy = Automatic
+
+	column CashRegisterItem
+		dataType: string
+		lineageTag: c54221cc-03c4-46d2-8921-4395fe005e8b
+		summarizeBy: none
+		sourceColumn: CashRegisterItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tag
+		dataType: string
+		lineageTag: 858cd57b-e229-47b3-aca4-d95a9baff584
+		summarizeBy: none
+		sourceColumn: Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelatedItem
+		dataType: string
+		lineageTag: 96f32de1-46b3-42d0-9827-9a38b904cbd4
+		summarizeBy: none
+		sourceColumn: RelatedItem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Expenses = m
+		mode: import
+		queryGroup: SQL
+		source =
+				let
+				    tableSK = Sql.Database(#"Server", #"Client"),
+				    sfa_expenses = tableSK{[Schema="sfa",Item="expenses"]}[Data],
+				    #"Sorted Rows" = Table.Sort(sfa_expenses,{{"created", Order.Ascending}, {"modified", Order.Descending}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Sorted Rows",{{"created", type date}, {"delivery", type date}, {"due", type date}, {"paydate", type date}, {"modified", type date}, {"taxdate", type date}, {"accounting_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

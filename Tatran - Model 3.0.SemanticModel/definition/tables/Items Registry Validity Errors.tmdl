@@ -1,0 +1,31 @@
+table 'Items Registry Validity Errors'
+	lineageTag: c5d771f5-a3fb-4792-899a-017555cecb6c
+
+	column 'ISBN kniha'
+		dataType: string
+		lineageTag: 3ac8d273-7528-47ca-b9d4-0511af0e4c03
+		summarizeBy: none
+		sourceColumn: ISBN kniha
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Items Registry Validity Errors' = m
+		mode: import
+		queryGroup: Google
+		source =
+				let
+				    Source = #"Items Registry",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"ISBN kniha", "Platnosť zmluvy"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"ISBN kniha", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [Platnosť zmluvy] <> null and [Platnosť zmluvy] <> ""),
+				    #"Parsed Date" = Table.TransformColumns(#"Filtered Rows",{{"Platnosť zmluvy", each Date.From(DateTimeZone.From(_)), type date}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Parsed Date", each [ISBN kniha] <> null and [ISBN kniha] <> ""),
+				    #"Kept Errors" = Table.SelectRowsWithErrors(#"Filtered Rows1", {"Platnosť zmluvy"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Kept Errors",{"Platnosť zmluvy"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

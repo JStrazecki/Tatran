@@ -1,0 +1,129 @@
+/// _AI: Fact table. Marketing data (Google Analytics and Meta). Includes data on conversions, clicks, impressions and related ad costs
+table Marketing
+	lineageTag: 19ce8b98-8e39-4db0-87f2-059a20bea426
+
+	column web
+		dataType: string
+		lineageTag: a2a5cad5-fe2c-4daa-8d75-7d26109ef937
+		summarizeBy: none
+		sourceColumn: web
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3a6397e-6b7e-4bcd-a372-36a8d0ab66bf
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// _AI: Source
+	column source
+		dataType: string
+		lineageTag: 30a084d1-83a0-43a6-bc4e-4fc332ac2cef
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: medium
+	column medium
+		dataType: string
+		lineageTag: 47dbb18d-fa97-4d38-ae97-984cafd33af5
+		summarizeBy: none
+		sourceColumn: medium
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Cost
+	column cost
+		dataType: double
+		lineageTag: d32e381b-2342-45cf-9586-ba681b5ce460
+		summarizeBy: sum
+		sourceColumn: cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// _AI: Clicks
+	column clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 34ae3e6a-9082-4905-8e76-dd41bc3abde5
+		summarizeBy: sum
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Impressions
+	column impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: 747767df-9914-433d-a851-93fe42e6fbcf
+		summarizeBy: sum
+		sourceColumn: impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Campaign name
+	column campaign_name
+		dataType: string
+		lineageTag: 2d67c9cb-3d7e-43d8-823a-acb41e18829f
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: 1399992d-a55b-4cc1-93fe-7be27a400fc8
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Conversions
+	column conversions
+		dataType: double
+		lineageTag: bc97e2d8-f199-4679-b7c3-beec8fa54c65
+		summarizeBy: sum
+		sourceColumn: conversions
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// _AI: Conversions value
+	column conversions_value
+		dataType: double
+		lineageTag: fea2cda3-a89e-4fac-8b29-4aa28660edef
+		summarizeBy: sum
+		sourceColumn: conversions_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Marketing = m
+		mode: import
+		queryGroup: BigQuery
+		source =
+				let
+				    Source = GoogleBigQuery.Database([
+				        BillingProject="onetribe-476108"
+				    ]),
+				    #"onetribe-476108" = Source{[Name="onetribe-476108"]}[Data],
+				    tatransk_Schema = #"onetribe-476108"{[Name="tatransk",Kind="Schema"]}[Data],
+				    costimport_Table1 = tatransk_Schema{[Name="costimport",Kind="Table"]}[Data]
+				in
+				    costimport_Table1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

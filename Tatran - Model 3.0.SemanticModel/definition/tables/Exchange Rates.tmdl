@@ -1,0 +1,49 @@
+table 'Exchange Rates'
+	lineageTag: 66a43357-abc3-4312-b373-35a3683e80dd
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 17e629de-d914-45df-8de7-cb09d51e4214
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column currency
+		dataType: string
+		lineageTag: 6b3ee91b-89e5-4748-ab04-6d25eaab29d2
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column eurecb
+		dataType: double
+		lineageTag: b6c411e1-67f9-4b90-8c61-3439529ebeeb
+		summarizeBy: sum
+		sourceColumn: eurecb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Exchange Rates' = m
+		mode: import
+		queryGroup: System
+		source =
+				let
+				  Source = Sql.Databases(Server),
+				  _support = Source{[Name="_support"]}[Data],
+				  dbo_FxECB = _support{[Schema="dbo",Item="FxECB"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dbo_FxECB,{{"rate", "eurecb"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns", {"date", "currency"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

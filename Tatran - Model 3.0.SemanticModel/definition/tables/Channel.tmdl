@@ -1,0 +1,39 @@
+/// _AI: Dimensional Table for Distribution Channels
+table Channel
+	lineageTag: f5bf5613-8f08-4997-9e22-18f17aefeadb
+
+	/// _AI: Customer grouping into Distributor classification. Main Distributors, others, Eshop and Ebooks
+	column Distributor
+		dataType: string
+		lineageTag: b1f3f86c-b7a6-42b8-8b8c-1ced68568b56
+		summarizeBy: none
+		sourceColumn: Distributor
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Core Channel Dimension, grouping of Distributors into Channel type
+	column Channel
+		dataType: string
+		lineageTag: af10d048-7a84-433f-9b17-6e3bdf67690c
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Channel = m
+		mode: import
+		queryGroup: SQL
+		source =
+				let
+				    Source = Invoices,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Distributor"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Duplicates", "Channel", each if [Distributor] = "Eshop" then "Eshop" else if [Distributor] = "Ebooks" then "Ebooks" else if [Distributor] = "Audiobooks" then "Audiobooks" else "Distributors"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column",{{"Channel", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

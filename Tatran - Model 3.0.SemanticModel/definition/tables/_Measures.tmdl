@@ -1,0 +1,815 @@
+/// _AI: Table containing key model measures used for calculating specific outputs used throughout the model.
+table _Measures
+	lineageTag: fc5062de-5d65-4aba-aca7-c96ac38d6b75
+
+	measure 'Rev CY' =
+			
+			//calculate([Revenue], _Scenario[Scenario] = "Actual")
+			[Revenue]
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: ad9afc23-3de9-438f-a2bb-74fe0dc68917
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '∆Rev PY' = [Rev CY]-[Rev PY]
+		formatString: 0
+		displayFolder: Metrics\Operations
+		lineageTag: 1f7a9604-70c6-43f7-a415-57134e8723ae
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '∆Rev PY%' = DIVIDE([Rev CY]-[Rev PY],abs([Rev PY]))
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Operations
+		lineageTag: f45258f0-2dec-4643-95b6-bd2766ccfca2
+
+	measure 'Rev PY' = calculate([Rev CY],DATEADD(_Date[Date],-1,YEAR))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: f5119a7f-a5c9-407f-85cd-2b7f1f16bc0f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ∆BG = [CY]-[BG]
+		displayFolder: KPIs
+		lineageTag: d2732111-c654-417f-8a09-b6df2a5899c3
+
+		formatStringDefinition = ```
+				VAR SelectedFormat = SELECTEDVALUE(_KPI[KPI Format]) 
+				VAR SelectedCurrency = SELECTEDVALUE(_Currency[Currency Sign])
+				
+				RETURN 
+				
+				SWITCH(SelectedFormat,
+				    "Amount", SelectedCurrency& "#,##0;(" & SelectedCurrency & "#,##0)",
+				    "Qty", "#,0",
+				    "%", "#,0.%")
+				```
+
+	measure ∆BG% = divide([CY]-[BG],abs([BG]))
+		formatString: 0%;-0%;0%
+		displayFolder: KPIs
+		lineageTag: 805321ea-3b95-4654-9bdc-65fb95c031b8
+
+	measure '∆BG% Formatted' = divide([CY]-[BG],abs([BG]))
+		displayFolder: KPIs
+		lineageTag: 63e97652-55c0-4bac-8f88-4e84194f6f91
+
+		formatStringDefinition = [_FormatStringArrows]
+
+	measure ∆FC = [FC]-[BG]
+		displayFolder: KPIs
+		lineageTag: 906220be-9d67-42d8-89ed-bd9df1c06363
+
+		formatStringDefinition = [_FormatString]
+
+	measure ∆FC% = divide([FC]-[BG],abs([BG]))
+		formatString: 0%;-0%;0%
+		displayFolder: KPIs
+		lineageTag: 1ef82dc6-02c4-44ec-923d-f1450b85e1c5
+
+	measure '∆FC% Formatted' = divide([FC]-[BG],abs([BG]))
+		displayFolder: KPIs
+		lineageTag: 9e81cf20-3d02-4b21-b9c2-1bd27396c370
+
+		formatStringDefinition = [_FormatStringArrows]
+
+	measure ∆PY = [CY]-[PY]
+		displayFolder: KPIs
+		lineageTag: 1cd3a264-9563-45d6-9a25-7019198853c8
+
+		formatStringDefinition = [_FormatString]
+
+	measure ∆PY% = divide([CY]-[PY],abs([PY]))
+		formatString: 0%;-0%;0%
+		displayFolder: KPIs
+		lineageTag: 84c8c90c-b856-4cf6-b93b-58027a5b6941
+
+	measure '∆PY% Formatted' = divide([CY]-[PY],abs([PY]))
+		displayFolder: KPIs
+		lineageTag: df727596-be6d-49f5-aae0-db1f3426e9f3
+
+		formatStringDefinition = [_FormatStringArrows]
+
+	measure BG = CALCULATE([KPI],_Scenario[Scenario] = "Plan")
+		displayFolder: KPIs
+		lineageTag: 04974f6d-ffcd-4636-843b-8a2d731eca6e
+
+		formatStringDefinition = [_FormatString]
+
+	measure CY = CALCULATE([KPI],_Scenario[Scenario] = "Actual")
+		displayFolder: KPIs
+		lineageTag: b568c536-754f-4e46-b64b-53dca5b14277
+
+		formatStringDefinition = [_FormatString]
+
+	measure FC = ```
+			
+			
+			SWITCH(SELECTEDVALUE(_KPI[KPI Desc]), 
+			    
+			    "Revenue", calculate([Fcst],Mapping[Lvl3] = "Revenue"),
+			    "Gross Profit", calculate([Fcst],Mapping[Lvl2] = "Gross Profit"),
+			    "EBITDA", calculate([Fcst],Mapping[Lvl1] = "EBITDA"),
+			    "Gross Profit %", divide(calculate([Fcst],Mapping[Lvl2] = "Gross Profit"),calculate([Fcst],FILTER(all('Mapping Stat'),'Mapping Stat'[FS] = "IS"),filter(all('Mapping'),'Mapping'[Lvl3] = "Revenue"))),
+			    "EBITDA %", divide(calculate([Fcst],Mapping[Lvl1] = "EBITDA"),calculate([Fcst],FILTER(all('Mapping Stat'),'Mapping Stat'[FS] = "IS"),filter(all('Mapping'),'Mapping'[Lvl3] = "Revenue")))
+			    )
+			```
+		displayFolder: KPIs
+		lineageTag: c21f1b40-16d7-48df-beb4-658d1779961c
+
+		formatStringDefinition = [_FormatString]
+
+	measure KPI = ```
+			SWITCH(SELECTEDVALUE(_KPI[KPI Desc]), 
+			    
+			    "Qty", [Qty Books]
+			    ,"Qty Bundles", [Qty Bundles]
+			    ,"Titles", [Titles]
+			    ,"Authors", [Authors]
+			
+			    ,"Revenue", [Revenue]
+			    ,"Revenue LC", [Revenue LC]
+			    ,"Avg Price", [Avg Price Books]
+			    ,"Profit", [Profit Books]
+			    ,"Profit %", [Profit %]
+			    ,"Revenue Growth %", [∆Rev PY%]
+			    ,"Profit Growth %", [∆Profit PY%]
+			    ,"Qty Growth %", [∆Qty Books PY%]
+			    ,"Titles Growth %", [∆Titles PY%]
+			
+			    ,"Inv Qty", [Inv Qty]
+			    ,"Inv Amt", [Inv Amount Cost]
+			    ,"Qty Books Avg 1mth", [Qty Books Mth Avg Last 1]
+			    ,"Qty Books Avg 3mth", [Qty Books Mth Avg Last 3]
+			    ,"Inv Turnover", [Inv Turnover]
+			    ,"Inv Turnaround", [Inv Turnaround]
+			
+			    ,"Expenses", [Expenses]
+			    ,"Expenses %", [Expenses %]
+			
+			    ,"Revenue less Exp", [Revenue less Exp]
+			    ,"Revenue less Exp %", [Revenue less Exp %]
+			
+			    ,"Impressions",[Impressions]
+			    ,"Clicks", [Clicks]
+			    ,"Conversions", [Conversions]
+			
+			    ,"Conversion Value", [Conversion Value]
+			    ,"Costs", [Costs]
+			
+			    ,"Click through Rate %", [Click through Rate %]
+			    ,"Conversion Rate %", [Conversion Rate %]
+			    ,"ROAS", [ROAS]
+			
+			    )
+			
+			```
+		displayFolder: KPIs
+		lineageTag: 9573684e-39f8-4cbf-a433-a374b14f42b3
+
+		formatStringDefinition = [_FormatString]
+
+	measure 'KPI as % of Revenues' = DIVIDE([KPI], [Revenue])
+		formatString: 0%;-0%;0%
+		displayFolder: KPIs
+		lineageTag: e15bfbc0-0dbf-4ea6-9359-901489857e43
+
+	measure 'KPI Name' = SELECTEDVALUE(_KPI[KPI Desc])
+		displayFolder: KPIs
+		lineageTag: 6da7de72-330e-4041-a413-4716abea4244
+
+	measure PM = calculate([CY],DATEADD(_Date[Date],-1,MONTH))
+		displayFolder: KPIs
+		lineageTag: 7d501688-fa20-426b-b832-c564806fc02c
+
+		formatStringDefinition = [_FormatString]
+
+	measure PY = calculate([CY],DATEADD(_Date[Date],-1,YEAR))
+		displayFolder: KPIs
+		lineageTag: fb94077c-9f3f-459f-b93a-6c4103fe3793
+
+		formatStringDefinition = [_FormatString]
+
+	measure ∆FCPY = [FC]-[PY]
+		displayFolder: KPIs
+		lineageTag: e09837c2-0a8f-4533-92be-60dfab2dbe0d
+
+		formatStringDefinition = [_FormatString]
+
+	measure ∆FCPY% = divide([FC]-[PY],abs([PY]))
+		formatString: 0%;-0%;0%
+		displayFolder: KPIs
+		lineageTag: 3f2254f1-7992-4909-8a50-3fe661a1a093
+
+	measure '∆FCPY% Formatted' = divide([FC]-[PY],abs([PY]))
+		displayFolder: KPIs
+		lineageTag: 4721fae1-3a8d-447c-be40-7eef03e600f4
+
+		formatStringDefinition = " +0% 🡅; -0% 🡇;0%"
+
+	measure ∆FCBG = [FC]-[BG]
+		displayFolder: KPIs
+		lineageTag: 81c8d87e-ef40-4dd7-9781-8d1013077f4f
+
+		formatStringDefinition = ```
+				VAR SelectedFormat = SELECTEDVALUE(_KPI[KPI Format]) 
+				VAR SelectedCurrency = SELECTEDVALUE(_Currency[Currency Sign])
+				
+				RETURN 
+				
+				SWITCH(SelectedFormat,
+				    "Amount", SelectedCurrency& "#,##0;(" & SelectedCurrency & "#,##0)",
+				    "Qty", "#,0",
+				    "%", "#,0.%")
+				```
+
+	measure ∆FCBG% = divide([FC]-[BG],abs([BG]))
+		formatString: 0%;-0%;0%
+		displayFolder: KPIs
+		lineageTag: 0e9d1013-fb80-4a26-bf5f-871b2f4e07cd
+
+	measure '∆FCBG% Formatted' = divide([FC]-[BG],abs([BG]))
+		displayFolder: KPIs
+		lineageTag: 1c1b42bb-f7b5-434a-afd4-d18e6bfedaaa
+
+		formatStringDefinition = " +0% 🡅; -0% 🡇;0%"
+
+	/// _AI:: Quantity of Books sold
+	measure 'Qty Books' = calculate(sum('Invoices Items'[qty]), filter('Invoices Items','Invoices Items'[Item Type] in {"Books","Ebooks","Books Limit"}))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 57c01e16-fee7-4e72-8451-8566909c7713
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// _AI: Count of distinct Titles sold
+	measure Titles = calculate(DISTINCTCOUNT('Invoices Items'[sku full]), filter('Invoices Items','Invoices Items'[Item Type] = "Books"))
+		formatString: 0
+		displayFolder: Metrics\Operations
+		lineageTag: 16d94bb3-75fb-422b-8c17-44b39d25a2fc
+
+	/// _AI: Revenue for sales of Books, Bundles, Other products, Shipping and Other from Invoice Details
+	measure Revenue = divide(calculate(sum('Invoices Items'[Revenue Net])),min(_Denominator[Denominator]))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 408f1bd1-a406-4520-b7e0-19679b787c2c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// _AI: Revenue for sales in invoice currency. only use if specifically requested
+	measure 'Revenue LC' = divide(calculate(sum('Invoices Items'[Revenue Net LC])),min(_Denominator[Denominator]))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 0e496360-40f4-41a0-bebc-e3241ed86c5e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Revenue Check' = sum(Invoices[Revenue EUR])-[Revenue]
+		isHidden
+		displayFolder: Metrics\Operations
+		lineageTag: 1a90e5ca-4da8-40fa-a3c7-bf515c8c4150
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// _AI: Quantity of Bundles sold
+	measure 'Qty Bundles' = calculate(sum('Invoices Items'[qty]), filter('Invoices Items','Invoices Items'[Item Type] = "Bundles"))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 125c27cf-1913-4b78-ba10-b20ac6da9f64
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// _AI: Count of Authors for sold Titles
+	measure Authors = DISTINCTCOUNT('Invoices Items'[Author])
+		formatString: 0
+		displayFolder: Metrics\Operations
+		lineageTag: fb925ab9-78fd-4a34-a0ca-472998fa6db2
+
+	/// _AI: Inventory quantity measure
+	measure 'Inv Qty' =
+			
+			
+			VAR d         = MAX ( '_Date'[Date] )
+			VAR StartDate = DATE ( YEAR ( d ), MONTH ( d ), 1 )
+			VAR LastSnapDate =
+			    CALCULATE (
+			        MAX ( 'Items Balances'[Date] ),
+			        'Items Balances'[Date] >= StartDate &&
+			        'Items Balances'[Date] <= d,
+			        ALL ( '_Date' )
+			    )
+			RETURN
+			IF (
+			    NOT ISBLANK ( LastSnapDate ),
+			    CALCULATE (
+			        SUM ( 'Items Balances'[Inv Qty] ),
+			        'Items Balances'[Date] = LastSnapDate,
+			        ALL ( '_Date' )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Metrics\Inventory
+		lineageTag: f6caa2a3-1638-466f-8a7f-bdfbf459a4b7
+
+	measure 'Qty Books PY' = calculate([Qty Books],DATEADD(_Date[Date],-1,YEAR))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: da6f6265-bc21-46f3-814a-b78eaf9b9733
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '∆Qty Books PY' = [Qty Books]-[Qty Books PY]
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 5d6a9646-ccaa-442f-b962-882af311c746
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Titles PY' = calculate([Titles],DATEADD(_Date[Date],-1,YEAR))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: c1c3c3f7-d135-4039-9a1b-15c318841ff6
+
+	measure '∆Titles PY' = [Titles]-[Titles PY]
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 252be664-5a58-46e7-9751-1494fa10c556
+
+	measure '∆Qty Books PY%' = DIVIDE([Qty Books]-[Qty Books PY],abs([Qty Books PY]))
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Operations
+		lineageTag: daf3f086-8374-4fd5-b57f-29b25877dfac
+
+	measure '∆Titles PY%' = DIVIDE([Titles]-[Titles PY],abs([Titles PY]))
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Metrics\Operations
+		lineageTag: 8a1dc4f5-65b3-4b51-8b71-af40c997f03f
+
+	measure 'Avg Price Books' = DIVIDE([Revenue],[Qty Books])*min(_Denominator[Denominator])
+		formatString: #,0.00
+		displayFolder: Metrics\Operations
+		lineageTag: 4c5d5aec-2cb7-4b32-8e92-e2bda422a154
+
+	measure 'COS Books' = divide(sum('Invoices Items'[Cost Total]),min(_Denominator[Denominator]))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 18d89f4f-8279-4567-a21d-776991e5f531
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Profit Books' = [Revenue]+[COS Books]
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: c3095f74-585c-42b0-9367-7466a61e52db
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Profit PY' = calculate([Profit Books],DATEADD(_Date[Date],-1,YEAR))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 80c8fad1-e4ee-4ae7-9a90-97057017b12f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '∆Profit PY' = [Profit Books]-[Profit PY]
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 2f62c040-2c21-4781-a655-88fd21ab072e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '∆Profit PY%' = DIVIDE([Profit Books]-[Profit PY],abs([Profit PY]))
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Operations
+		lineageTag: 82c45d68-931e-49f6-8c01-37d2baa5658b
+
+	measure 'Profit %' = divide([Profit Books],[Revenue])
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Operations
+		lineageTag: 0cbc8d2b-e56e-4f3e-9725-07ff14a7ea0e
+
+	/// _AI: Inventory value measure
+	measure 'Inv Amount Cost' =
+			
+			VAR d         = MAX ( '_Date'[Date] )
+			VAR StartDate = DATE ( YEAR ( d ), MONTH ( d ), 1 )
+			VAR LastSnapDate =
+			    CALCULATE (
+			        MAX ( 'Items Balances'[Date] ),
+			        'Items Balances'[Date] >= StartDate &&
+			        'Items Balances'[Date] <= d,
+			        ALL ( '_Date' )
+			    )
+			RETURN
+			IF (
+			    NOT ISBLANK ( LastSnapDate ),
+			    CALCULATE (
+			        SUM ( 'Items Balances'[Inv Cost Last] ),
+			        'Items Balances'[Date] = LastSnapDate,
+			        ALL ( '_Date' )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Metrics\Inventory
+		lineageTag: 4a7d5ec4-ba03-4d55-ba87-16979ece555c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Inv Amount Cost Full' =
+			
+			VAR d         = MAX ( '_Date'[Date] )
+			VAR StartDate = DATE ( YEAR ( d ), MONTH ( d ), 1 )
+			VAR LastSnapDate =
+			    CALCULATE (
+			        MAX ( 'Items Balances'[Date] ),
+			        'Items Balances'[Date] >= StartDate &&
+			        'Items Balances'[Date] <= d,
+			        ALL ( '_Date' )
+			    )
+			RETURN
+			IF (
+			    NOT ISBLANK ( LastSnapDate ),
+			    CALCULATE (
+			        SUM ( 'Items Balances'[Inv Cost Full] ),
+			        'Items Balances'[Date] = LastSnapDate,
+			        ALL ( '_Date' )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Metrics\Inventory
+		lineageTag: db233948-bec1-4e3f-8c78-48efa033aa28
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Inv Amount Check' = [Inv Amount Cost]-[Inv Amount Cost Full]
+		formatString: #,0
+		displayFolder: Metrics\Inventory
+		lineageTag: 8c7d4888-dfd5-4b06-9a90-3f55f0034005
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Qty Books Mth Avg' =
+			
+			VAR DaysSelected = COUNTROWS(VALUES('_Date'[Date]))
+			VAR AvgMonthDays  = 30.4375   -- 365.25 / 12
+			RETURN
+			DIVIDE([Qty Books] * AvgMonthDays, DaysSelected, 0)
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: b00ed84c-671e-4e58-a5c8-863a73443f0c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Inv Turnover' = DIVIDE([Qty Books Mth Avg Last 3]*12,[Inv Qty])
+		formatString: #,0.0
+		displayFolder: Metrics\Inventory
+		lineageTag: c5dcb7f2-2946-408b-a4ee-1039a61a0ad8
+
+	measure 'Inv Turnaround' = DIVIDE([Inv Qty],[Qty Books Mth Avg Last 3])
+		formatString: #,0.0
+		displayFolder: Metrics\Inventory
+		lineageTag: 4db68630-5b09-4700-9b82-32d8c0229814
+
+	measure 'Qty Books Mth Avg Last 1' =
+			
+			VAR CurrentDate = MAX ( '_Date'[Date] )
+			VAR IsFullMonth = CurrentDate = EOMONTH ( CurrentDate, 0 )
+			VAR RefDate = IF ( IsFullMonth, CurrentDate, EOMONTH ( CurrentDate, -1 ) )
+			VAR StartMonth = DATE ( YEAR ( RefDate ), MONTH ( RefDate ), 1 )
+			VAR EndMonth = EOMONTH ( RefDate, 0 )
+			RETURN
+			CALCULATE (
+			    [Qty Books],
+			    FILTER (
+			        ALL ( '_Date'[Date] ),
+			        '_Date'[Date] >= StartMonth && '_Date'[Date] <= EndMonth
+			    )
+			)
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 69baeb57-edae-4044-b5ab-73731f1ceafb
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Qty Books Mth Avg Last 3' =
+			
+			
+			VAR CurrentMonth = MAX('_Date'[Date])
+			VAR EndDate = EOMONTH(CurrentMonth, 0)
+			RETURN
+			    DIVIDE(
+			        CALCULATE(
+			            [Qty Books],
+			            REMOVEFILTERS('_Date'),
+			            DATESINPERIOD('_Date'[Date], EndDate, -3, MONTH)
+			        ),
+			        3,
+			        0
+			    )
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: d8b183c1-5c82-4d06-98d7-eeeafbb19d7a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Rank Books 3M Avg' =
+			
+			RANKX(
+			    ALL('Items'[sku]),
+			    CALCULATE([Qty Books Mth Avg Last 3]),
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Metrics\Operations
+		lineageTag: f241324a-588c-43d9-b246-b74024e47d60
+
+		changedProperty = IsHidden
+
+	measure _FormatString = ```
+			
+			VAR SelectedFormat = SELECTEDVALUE(_KPI[KPI Format]) 
+			VAR SelectedCurrency = SELECTEDVALUE(_Currency[Currency Sign])
+			RETURN 
+			SWITCH(
+			    SelectedFormat,
+			    "Amount", SelectedCurrency & "#,##0;(" & SelectedCurrency & "#,##0)",
+			    "Ratio", "#,0.0",
+			    "Qty", "#,0",
+			    "%", "#,0.%",
+			    "%%", "#,0.0%"
+			)
+			```
+		displayFolder: KPIs
+		lineageTag: 539643cd-0818-499a-90d5-ceab0044a9a3
+
+	measure _FormatStringArrows = " +0% ▲; -0% ▼; 0%"
+		displayFolder: KPIs
+		lineageTag: ee3f5272-60c9-4cc1-8c63-e92e2b3da2af
+
+	measure 'Qty Printed' = sum('Items Pricing'[Qty Total])
+		formatString: #,0
+		displayFolder: Metrics\Profitability
+		lineageTag: aa71b6c1-8a76-41c1-a787-1092018b42da
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Qty Outstanding' = [Qty Printed]-[Qty Books]
+		formatString: #,0
+		displayFolder: Metrics\Profitability
+		lineageTag: 82d5ce19-dc9e-4a2f-ba29-33d869eebe14
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Qty Sold %' = divide([Qty Books],[Qty Printed])
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Profitability
+		lineageTag: 6a168a18-8614-45b5-bc30-0a57e4a7f7e1
+
+	measure 'Cost Production' = Divide(sumx('Items Pricing',sum('Items Pricing'[Production Cost EUR])),min(_Denominator[Denominator]))
+		formatString: #,0
+		displayFolder: Metrics\Profitability
+		lineageTag: c1e9c4fd-445f-4b0e-b78c-a7eeaf1637a2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Cost Commissions' = sumx('Items Pricing',[Revenue]*'Items Pricing'[% Commission])*-1
+		displayFolder: Metrics\Profitability
+		lineageTag: 290d00bb-bd49-4e8e-9e7d-faeb064628db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cost Advance' = divide(sumx('Items Pricing',[Advance EUR]),min(_Denominator[Denominator]))
+		formatString: #,0
+		displayFolder: Metrics\Profitability
+		lineageTag: 2de7d399-8f87-49ab-9e5c-24de53d7da3b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Cost Total' = sumx('Items Pricing', [Cost Production] + min([Cost Commissions],[Cost Advance]))
+		displayFolder: Metrics\Profitability
+		lineageTag: 432f42c8-f7d7-4040-b382-c7c21a5219ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit Books Production' = sumx('Items Pricing',[Revenue]+[Cost Total])
+		formatString: #,0
+		displayFolder: Metrics\Profitability
+		lineageTag: 17119418-79ce-47ea-8eca-df7a2762a646
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Unit Cost Real' = divide([Cost Total],[Qty Printed])
+		formatString: #,0.00
+		displayFolder: Metrics\Profitability
+		lineageTag: 05a6ec2d-5e25-49c2-8005-23a4363ed13f
+
+	measure 'Unit Margin Curr' = [Avg Price Books] + [Unit Cost Real]
+		formatString: #,0.00
+		displayFolder: Metrics\Profitability
+		lineageTag: a8eb1fe7-5cc3-4440-a2c8-52dda1ab21db
+
+	measure 'Inv Qty Latest' =
+			
+			
+			VAR LastSnapDate =
+			    CALCULATE (
+			        MAX ( 'Items Balances'[Date] ),
+			        ALL ( '_Date' ),
+			        ALL ( 'Items Balances'[Date] )
+			    )
+			RETURN
+			IF (
+			    NOT ISBLANK ( LastSnapDate ),
+			    CALCULATE (
+			        SUM ( 'Items Balances'[Inv Qty] ),
+			        'Items Balances'[Date] = LastSnapDate,
+			        ALL ( '_Date' ),
+			        ALL ( 'Items Balances'[Date] )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Metrics\Inventory
+		lineageTag: f4b5998b-6605-4703-a08b-6c805d0c464f
+
+	measure 'Unit Margin %' = divide([Unit Margin Curr],[Avg Price Books])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Metrics\Profitability
+		lineageTag: 37e4ed20-7c6f-4279-bce0-73af7c458f5d
+
+	measure Expenses = divide(calculate(sum(Expenses[amount_home])),min(_Denominator[Denominator]))*-1
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: df8fe130-87da-446d-a42b-412bb663de36
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Expenses %' = DIVIDE([Expenses],[Revenue])
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Operations
+		lineageTag: 98cb69a1-ab9a-4e89-913c-bd64d3fbdad5
+
+	measure 'Revenue less Exp' = [Revenue]+[Expenses]
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: b7646254-adc2-403d-b6d6-1c45f332420d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Revenue less Exp %' = divide([Revenue]+[Expenses],[Revenue])
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Operations
+		lineageTag: 4a94694b-e6f7-4871-8554-8f9c7993bc4a
+
+	measure 'Expenses PY' = calculate([Expenses],DATEADD(_Date[Date],-1,YEAR))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 1f8b7e98-899e-4535-9628-65d199fb5d49
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Expenses PY %' = calculate([Expenses %],DATEADD(_Date[Date],-1,YEAR))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: cc265d9d-73a9-4a26-a1b3-8383213bafb8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Revenue less Exp PY' = calculate([Revenue less Exp],DATEADD(_Date[Date],-1,YEAR))
+		formatString: #,0
+		displayFolder: Metrics\Operations
+		lineageTag: 28b9956f-d146-4db8-a7ed-9b5026113d03
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Revenue less Exp PY %' = calculate([Revenue less Exp %],DATEADD(_Date[Date],-1,YEAR))
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Operations
+		lineageTag: 23375fcf-014a-487a-afdb-ffe41ec1957f
+
+	/// _AI: E-shop Clicks
+	measure Clicks = sum(Marketing[clicks])
+		formatString: #,0
+		displayFolder: Metrics\Marketing
+		lineageTag: 32dc7f03-7d8b-46fe-845e-c3f8e03f4777
+
+	/// _AI: E-shop Conversions
+	measure Conversions = sum(Marketing[conversions])
+		formatString: #,0.00
+		displayFolder: Metrics\Marketing
+		lineageTag: d3575cc4-358b-4140-aeb8-a87b33356adb
+
+	/// _AI: E-shop Impressions
+	measure Impressions = sum(Marketing[impressions])
+		formatString: #,0
+		displayFolder: Metrics\Marketing
+		lineageTag: ca039557-2f40-4636-b457-6c9f68f73176
+
+	/// _AI: E-shop Conversion Rate %
+	measure 'Conversion Rate %' = DIVIDE([Conversions], [Clicks])
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Metrics\Marketing
+		lineageTag: 1eb63dbb-9d4d-4652-89af-02b40fd4e4d5
+
+	/// _AI: E-shop Click through Rate %
+	measure 'Click through Rate %' = DIVIDE([Clicks], [Impressions])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Metrics\Marketing
+		lineageTag: a4715fca-88f2-40be-9f8e-f873d490d180
+
+	/// _AI: E-shop conversions value in EUR
+	measure 'Conversion Value' = sum(Marketing[conversions_value])
+		formatString: #,0
+		displayFolder: Metrics\Marketing
+		lineageTag: 7cb6e3de-94b5-437b-8707-9ea8035f5f25
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// _AI: E-shop Ad costs in EUR
+	measure Costs = sum(Marketing[cost])
+		formatString: #,0
+		displayFolder: Metrics\Marketing
+		lineageTag: e4e66633-04e2-425b-bf45-d0df3a4bf261
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// _AI: E-shop ROAS
+	measure ROAS = divide([Conversion Value],[Costs])
+		formatString: #,0.0
+		displayFolder: Metrics\Marketing
+		lineageTag: b487a587-6af2-4048-ab04-c4fa797bea85
+
+	measure Amt = sum(Journal[Amount]) * -1
+		formatString: #,0
+		displayFolder: Metrics\Finance
+		lineageTag: 6bc4e653-a2cb-4887-97a5-f63da8379858
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Revenue Acc' = calculate([Amt],filter(ALL('Mapping Custom'),'Mapping Custom'[Class] = "1. Revenue"))
+		formatString: #,0
+		displayFolder: Metrics\Finance
+		lineageTag: 608cde84-85f9-463e-b86a-8653419f2ef1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% of Rev' = DIVIDE([Amt],[Revenue Acc])
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Finance
+		lineageTag: 745a11da-e1ac-4af6-bf24-403d6bca12e7
+
+	measure 'Amt PY' = calculate([Amt],DATEADD(_Date[Date],-1,YEAR))
+		formatString: #,0
+		displayFolder: Metrics\Finance
+		lineageTag: 6f7137d6-351a-40f3-be0b-28e8a4efc437
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '∆Amt PY' = [Amt]-[Amt PY]
+		formatString: #,0
+		displayFolder: Metrics\Finance
+		lineageTag: 7b8ede4e-aeea-47c9-a5a7-05f9c6b74751
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '∆Amt PY%' = divide([Amt]-[Amt PY],abs([Amt PY]))
+		formatString: #,0%;-#,0%;#,0%
+		displayFolder: Metrics\Finance
+		lineageTag: 168b4f83-4fe4-42da-bed1-75f655305562
+
+	measure Spacer = if([Amt] <>  blank()," ")
+		displayFolder: KPIs
+		lineageTag: bf55b210-ffb3-4ac1-bc4e-1fb3bf6ebe55
+
+	measure '% of Rev PY' = calculate([% of Rev],DATEADD(_Date[Date],-1,YEAR))
+		formatString: 0%;-0%;0%
+		displayFolder: Metrics\Finance
+		lineageTag: acbae439-95b6-40b6-96cb-2a8b66c60f82
+
+	measure '∆% of Rev PY' = [% of Rev]-[% of Rev PY]
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Metrics\Finance
+		lineageTag: ef2bff34-bf4a-4ae3-b203-6df9dd195e03
+
+	partition _Measures = m
+		mode: import
+		queryGroup: System
+		source =
+				let
+				    Source = #table({"Measures"}, {}),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Measures"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

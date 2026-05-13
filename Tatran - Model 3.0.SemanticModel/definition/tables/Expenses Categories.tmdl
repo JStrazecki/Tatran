@@ -1,0 +1,119 @@
+table 'Expenses Categories'
+	lineageTag: 1ae35ccd-846c-4a12-92f2-cace4b3de0a4
+
+	column Name
+		dataType: string
+		lineageTag: e5858ba4-a9dc-4eff-8922-91ffa5e9990d
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: string
+		lineageTag: 52ae96da-57d3-4c31-bd6e-b47efbd8bfa2
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 10effbb9-642e-4222-b25a-44789457f14b
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: 'category order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column icon
+		dataType: string
+		lineageTag: e4506985-337e-44d5-bb65-56c0cf1d7d51
+		summarizeBy: none
+		sourceColumn: icon
+
+		annotation SummarizationSetBy = Automatic
+
+	column icon_color
+		dataType: string
+		lineageTag: 21cbcdfe-4982-464f-a4c0-260af66923d6
+		summarizeBy: none
+		sourceColumn: icon_color
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_id
+		dataType: string
+		lineageTag: e477e75f-1bd2-41e0-a823-dcda608ae46b
+		summarizeBy: none
+		sourceColumn: parent_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Class Order'
+		dataType: double
+		lineageTag: e612fecc-769f-44ac-bcb3-63929b91a0f9
+		summarizeBy: none
+		sourceColumn: Class Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Class
+		dataType: string
+		lineageTag: 1e967015-d1da-47b6-b8a6-03940b642166
+		summarizeBy: none
+		sourceColumn: Class
+		sortByColumn: 'Class Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'category order'
+		dataType: double
+		lineageTag: 4503f45a-c808-435f-aa15-88040ff676f0
+		summarizeBy: none
+		sourceColumn: category order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Expenses Categories' = m
+		mode: import
+		queryGroup: SQL
+		source = ```
+				// expense categories
+				
+				let 
+				
+				output = 
+				
+				let
+				
+				  url = "https://moja.superfaktura.sk/expenses/expense_categories",
+				  header = [#"Authorization"="SFAPI email="& Email & "&apikey=" & APIKey],
+				  response = Web.Contents(url,[Headers=header]),
+				
+				  out = Json.Document(response)
+				in
+				    out,
+				    #"Converted to Table" = Record.ToTable(output),
+				    #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to Table", "Value", {"id", "name", "children", "icon", "icon_color", "parent_id"}, {"id", "name", "children", "icon", "icon_color", "parent_id"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Column1",{"children"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"name", "Category"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"id", type text}, {"Category", type text}, {"icon", type text}, {"icon_color", type text}, {"parent_id", type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"id"}, #"Categories Mapping", {"id"}, "Categories Mapping", JoinKind.LeftOuter),
+				    #"Expanded Categories Mapping" = Table.ExpandTableColumn(#"Merged Queries", "Categories Mapping", {"category order", "Class Order", "Class"}, {"category order", "Class Order", "Class"})
+				in
+				    #"Expanded Categories Mapping"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

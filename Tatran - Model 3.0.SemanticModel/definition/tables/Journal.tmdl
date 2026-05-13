@@ -1,0 +1,112 @@
+table Journal
+	lineageTag: 6bc638b6-45ab-4d5f-b43b-75ad29e2879d
+
+	column 'Date Accounting'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0379582d-7b2c-42a2-ad6a-89844b61d36b
+		summarizeBy: none
+		sourceColumn: Date Accounting
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date Tax'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ccdc71a8-6afc-4d12-91fb-b0a47ad4dcb4
+		summarizeBy: none
+		sourceColumn: Date Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Document Type'
+		dataType: string
+		lineageTag: e1afb25a-f44c-4758-84fd-41c00eef039b
+		summarizeBy: none
+		sourceColumn: Document Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Document Number'
+		dataType: string
+		lineageTag: a7f92fe8-d475-42ff-80a2-3b29338eb184
+		summarizeBy: none
+		sourceColumn: Document Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External Number'
+		dataType: string
+		lineageTag: 132d83bf-d23d-4521-b646-ba0d38b87624
+		summarizeBy: none
+		sourceColumn: External Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Id'
+		dataType: string
+		lineageTag: dff11d99-fe9d-4cca-9228-f0b82582326c
+		summarizeBy: none
+		sourceColumn: Account Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: d685fc7b-8f53-464f-ae4d-3450b5db9879
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: 72651ee7-852d-4a43-86c5-4d9593bdf4b0
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: 6b0d5350-1958-4286-a7b3-d7d7c56d7bf8
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Contact Id'
+		dataType: string
+		lineageTag: 378bbe6a-4200-4843-8eaf-4bc828722b79
+		summarizeBy: none
+		sourceColumn: Contact Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Journal Line Id'
+		dataType: string
+		lineageTag: d0a3db32-9c30-4daa-955d-84df26d9e25a
+		summarizeBy: none
+		sourceColumn: Journal Line Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Journal = m
+		mode: import
+		queryGroup: Accounting
+		source =
+				let
+				    Source = Table.Combine({#"2023", #"2024 base", #"2025 base"})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

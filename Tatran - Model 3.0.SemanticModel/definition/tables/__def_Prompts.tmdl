@@ -1,0 +1,120 @@
+table __def_Prompts
+	isHidden
+	lineageTag: 7e0e805f-a023-4bf2-ab8d-5f49bcd22cf1
+
+	column Id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90271e46-75ca-406e-b236-c8a548cb2455
+		summarizeBy: count
+		sourceColumn: Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		isHidden
+		lineageTag: 96cea27b-5710-4c05-9f22-0a8c9a70ca8e
+		summarizeBy: none
+		sourceColumn: Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short description'
+		dataType: string
+		isHidden
+		lineageTag: 193b336f-28c4-495c-8be6-8702d5d04e85
+		summarizeBy: none
+		sourceColumn: Short description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prompt
+		dataType: string
+		isHidden
+		lineageTag: 0a791826-5e57-45d8-be8d-59e98321065f
+		summarizeBy: none
+		sourceColumn: Prompt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prompt Automation'
+		dataType: string
+		isHidden
+		lineageTag: 968d5607-2ad6-4161-a8fb-cb79ee9205d7
+		summarizeBy: none
+		sourceColumn: Prompt Automation
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Module
+		dataType: string
+		isHidden
+		lineageTag: 2d019814-177c-489d-8469-e78ad7bcc305
+		summarizeBy: none
+		sourceColumn: Module
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		isHidden
+		lineageTag: 6d7af025-3cda-43de-8932-d0a5491ddcf0
+		summarizeBy: none
+		sourceColumn: Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Function
+		dataType: string
+		isHidden
+		lineageTag: 94ea1486-d83d-4162-ae6d-6dc6a1f2e551
+		summarizeBy: none
+		sourceColumn: Function
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client code'
+		dataType: string
+		isHidden
+		lineageTag: 35783ac5-a1e1-4aa7-b55f-ad137f88c65a
+		summarizeBy: none
+		sourceColumn: Client code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition __def_Prompts = m
+		mode: import
+		queryGroup: SQL
+		source =
+				let
+				    tableSK = Sql.Database(#"Server", #"Client"),
+				    cor___def_Prompts1 = tableSK{[Schema="cor",Item="__def_Prompts"]}[Data]
+				in
+				    cor___def_Prompts1
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

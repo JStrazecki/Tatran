@@ -1,0 +1,523 @@
+/// _AI: Fact Table: List of sales invoices
+table Invoices
+	lineageTag: 080cdbbe-d0d7-4563-be56-de3915f0a18f
+
+	column id
+		dataType: string
+		lineageTag: f0c0c8a4-1c42-453c-9fab-0e849058c01a
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_id
+		dataType: string
+		isHidden
+		lineageTag: baf53f20-b076-49da-a7a8-c8a80c36669f
+		summarizeBy: none
+		sourceColumn: user_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_id
+		dataType: string
+		isHidden
+		lineageTag: 15166ee8-34fb-451b-9551-3e48460dedd4
+		summarizeBy: none
+		sourceColumn: client_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_id
+		dataType: string
+		isHidden
+		lineageTag: aceec382-7db1-406e-b34b-9646682642f5
+		summarizeBy: none
+		sourceColumn: parent_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column proforma_id
+		dataType: string
+		isHidden
+		lineageTag: 7af1a64c-0b8e-4b30-935a-ee076641cb55
+		summarizeBy: none
+		sourceColumn: proforma_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice type - regular, proforma or credit note. impacts Invoice Items multiplier and consideration of invoice for revenue classification
+	column type
+		dataType: string
+		lineageTag: 5421843c-1fb7-4aff-bcfb-b6ca44e6c723
+		summarizeBy: none
+		sourceColumn: type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_document
+		dataType: string
+		isHidden
+		lineageTag: 744b053f-3f67-4b6b-be09-36ed5bf1aaa2
+		summarizeBy: none
+		sourceColumn: tax_document
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice description
+	column name
+		dataType: string
+		lineageTag: d840a8ef-e1eb-4b29-a614-78e6c860f894
+		summarizeBy: none
+		sourceColumn: name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column items_data
+		dataType: string
+		isHidden
+		lineageTag: 1cb8dd64-052b-45cd-be67-58824d01a2af
+		summarizeBy: none
+		sourceColumn: items_data
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice number
+	column invoice_no
+		dataType: string
+		lineageTag: a121b819-573b-478e-82a6-9e07bb30408b
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice number alternative
+	column invoice_no_formatted
+		dataType: string
+		lineageTag: 1a2544d5-ec88-4e10-b83f-690abf189710
+		summarizeBy: none
+		sourceColumn: invoice_no_formatted
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice variable
+	column variable
+		dataType: string
+		lineageTag: bfe83dc0-21a1-477e-a42b-68738abb7045
+		summarizeBy: none
+		sourceColumn: variable
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice payment type
+	column payment_type
+		dataType: string
+		lineageTag: 0e6ea947-c219-4373-be21-86d1d41629f8
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3cb5b3e0-83b4-47ae-8ce6-cabba33dad0f
+		summarizeBy: sum
+		sourceColumn: status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_currency
+		dataType: string
+		isHidden
+		lineageTag: 1bbd4b7e-3a17-4de4-b4e9-2a08d9551f4f
+		summarizeBy: none
+		sourceColumn: home_currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice currency - separates sales in Slovakia and other countries (CZ)
+	column Currency
+		dataType: string
+		lineageTag: 28e530f6-42e0-4a6e-95af-61952ebcbf90
+		summarizeBy: none
+		sourceColumn: Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_rate
+		dataType: double
+		isHidden
+		lineageTag: f6246ede-9c57-4288-9bb4-3bd4c2a409a4
+		summarizeBy: sum
+		sourceColumn: exchange_rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column country_exchange_rate
+		dataType: double
+		isHidden
+		lineageTag: 522f4dbf-2915-4512-b1cc-af7a81da0636
+		summarizeBy: sum
+		sourceColumn: country_exchange_rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// _AI: Invoice Revenue amount in Local Currency
+	column amount
+		dataType: double
+		lineageTag: 3a7be136-1bea-49c1-a899-d9a55f5f27f6
+		summarizeBy: sum
+		sourceColumn: amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vat
+		dataType: double
+		isHidden
+		lineageTag: 32fa4bd2-6075-4a47-a54c-e63f74822e8b
+		summarizeBy: sum
+		sourceColumn: vat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount
+		dataType: double
+		isHidden
+		lineageTag: 0eb3f75b-851a-431b-a85c-22b772388d7d
+		summarizeBy: sum
+		sourceColumn: discount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column paid
+		dataType: double
+		isHidden
+		lineageTag: 354eee00-974e-427e-9f0c-78d22fedfcd3
+		summarizeBy: sum
+		sourceColumn: paid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_paid
+		dataType: double
+		lineageTag: fe55c55a-8a49-40b5-a643-3e234eeabe1c
+		summarizeBy: sum
+		sourceColumn: amount_paid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deposit
+		dataType: double
+		isHidden
+		lineageTag: 374c13ad-01e7-4de4-98e3-4366df850a0c
+		summarizeBy: sum
+		sourceColumn: deposit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column internal_comment
+		dataType: string
+		lineageTag: 9ac9953e-cd95-4d28-beb3-ff7b8f760d17
+		summarizeBy: none
+		sourceColumn: internal_comment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column created
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: c39e25a2-798c-4651-8631-b81608758481
+		summarizeBy: none
+		sourceColumn: created
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column modified
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 885309eb-b31d-496a-861b-a06c3034a33c
+		summarizeBy: none
+		sourceColumn: modified
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column paydate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 549946bb-282d-4d63-b7fc-806bcd17bbce
+		summarizeBy: none
+		sourceColumn: paydate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 01e818a9-58dd-4e16-818c-d0a9779d293a
+		summarizeBy: none
+		sourceColumn: delivery
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column accounting_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b31d34be-95b9-4b40-a3d1-a3a4238b0358
+		summarizeBy: none
+		sourceColumn: accounting_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivery_type
+		dataType: string
+		lineageTag: a292452e-f591-461c-82bd-9fe5bdd3427c
+		summarizeBy: none
+		sourceColumn: delivery_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column due
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 611e7341-a2bb-46b0-a743-a8e35691bd34
+		summarizeBy: none
+		sourceColumn: due
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column flag
+		dataType: string
+		lineageTag: b23bc68e-b0d5-4f77-8cea-aba95660e2cb
+		summarizeBy: none
+		sourceColumn: flag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice total amount incl VAT
+	column total
+		dataType: double
+		lineageTag: c89faafc-61a9-4340-a1f6-0d635a0ce15b
+		summarizeBy: sum
+		sourceColumn: total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceItem
+		dataType: string
+		isHidden
+		lineageTag: 85d1b60d-2ddd-4956-8592-7beb59e8ae4c
+		summarizeBy: none
+		sourceColumn: InvoiceItem
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Invoice time of sale
+	column Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: b533821a-2189-4f1f-a6e3-ba9493fdecb9
+		summarizeBy: none
+		sourceColumn: Time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Revenue EUR'
+		dataType: double
+		isHidden
+		lineageTag: ae77b31b-b4ed-49f8-aa21-0fa9ec45d769
+		summarizeBy: sum
+		sourceColumn: Revenue EUR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Client Group'
+		dataType: string
+		isHidden
+		lineageTag: 7b2e2082-19bc-4d90-af2f-884d38d21ed6
+		summarizeBy: none
+		sourceColumn: Client Group
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Client'
+		dataType: string
+		isHidden
+		lineageTag: ef1b8387-ea93-448d-8a5a-171fcf7852dc
+		summarizeBy: none
+		sourceColumn: Channel Client
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distributor
+		dataType: string
+		lineageTag: 4990a65d-095d-4c25-aa3a-4e08ab29f4cf
+		summarizeBy: none
+		sourceColumn: Distributor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Invoices = m
+		mode: import
+		queryGroup: SQL
+		source =
+				let
+				    tableSK = Sql.Database(#"Server", #"Client"),
+				    sfa_invoices1 = tableSK{[Schema="sfa",Item="invoices"]}[Data],
+				    #"Appended Query" = Table.Combine({sfa_invoices1, #"Invoices MRP"}),
+				    #"Inserted Time" = Table.AddColumn(#"Appended Query", "Time", each DateTime.Time([modified])),
+				    #"Extracted Date" = Table.TransformColumns(#"Inserted Time",{{"created", DateTime.Date, type date}, {"modified", DateTime.Date, type date}, {"delivery", DateTime.Date, type date}, {"accounting_date", DateTime.Date, type date}, {"due", DateTime.Date, type date}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Extracted Date",{{"Time", type time}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Revenue EUR", each Value.Divide([amount],[exchange_rate])),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Revenue EUR", type number}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type1", {"client_id"}, Clients, {"id"}, "Clients", JoinKind.LeftOuter),
+				    #"Expanded Clients" = Table.ExpandTableColumn(#"Merged Queries", "Clients", {"Client Group", "Channel"}, {"Client Group", "Channel Client"}),
+				    #"Added Custom1" = Table.AddColumn(
+				    #"Expanded Clients",
+				    "Channel",
+				    each
+				        let
+				            clientGroup   = [Client Group],
+				            channelClient = [Channel Client],
+				            prefix = try Text.Start(Text.From([variable]), 4) otherwise null
+				        in
+				            if channelClient <> null then
+				                channelClient
+				            else if clientGroup <> null then
+				                clientGroup
+				            else if prefix <> null and List.Contains({"0000","1000","2000"}, prefix) then
+				                "Eshop"
+				            else
+				                "Other"
+				),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"Channel", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type2",{"id", "user_id", "client_id", "parent_id", "proforma_id", "type", "tax_document", "name", "items_data", "invoice_no", "invoice_no_formatted", "variable", "payment_type", "status", "home_currency", "invoice_currency", "exchange_rate", "country_exchange_rate", "amount", "vat", "discount", "paid", "amount_paid", "deposit", "internal_comment", "created", "modified", "paydate", "delivery", "accounting_date", "delivery_type", "due", "flag", "total", "InvoiceItem", "Time", "Revenue EUR", "Client Group", "Channel Client", "Channel"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"Channel", "Distributor"}, {"invoice_currency", "Currency"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each true)
+				in
+				    #"Filtered Rows"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

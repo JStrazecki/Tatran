@@ -1,0 +1,108 @@
+table _KPI
+	lineageTag: 98b6bcda-2a45-44bc-a70d-4c0372f77c44
+
+	column ID
+		dataType: double
+		lineageTag: f0563329-d609-4ffe-8d01-a35d41e057b5
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column KPI
+		dataType: string
+		lineageTag: aa9235dc-7744-4bc1-8cca-e683313a007d
+		summarizeBy: none
+		sourceColumn: KPI
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Desc'
+		dataType: string
+		lineageTag: 94e4e1ab-1888-48d1-a58d-f091f9815818
+		summarizeBy: none
+		sourceColumn: KPI Desc
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Format'
+		dataType: string
+		lineageTag: e84cd2f5-f230-4fea-98ee-968e7d000857
+		summarizeBy: none
+		sourceColumn: KPI Format
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _KPI = m
+		mode: import
+		queryGroup: Mappings
+		source = ```
+				let
+				    _KPI = #table(
+				    type table [
+				        #"ID" = number,
+				        #"KPI" = text, 
+				        #"KPI Desc" = text,
+				        #"KPI Format" = text
+				    ], 
+				    {
+				        {0, "Revenue", "Revenue", "Amount"},
+				        {1, "Revenue LC", "Revenue LC", "Qty"},
+				        {2, "Qty", "Qty", "Qty"},
+				        {3, "Qty Bundles", "Qty Bundles", "Qty"},
+				        {4, "Avg Price", "Avg Price", "Ratio"},
+				        {6, "Titles", "Titles", "Qty"},
+				        {7, "Authors", "Authors", "Qty"},
+				   
+				        {11, "Cost Production", "Cost Production", "Amount"},
+				        {12, "Profit", "Profit ", "Amount"},
+				
+				        {20, "Profit %", "Profit %","%"},     
+				        {21, "Qty Growth %", "Qty Growth %","%"},
+				        {22, "Revenue Growth %", "Revenue Growth %","%"},
+				        {23, "Profit Growth %", "Revenue Growth %","%"},
+				        {24, "Titles Growth %", "Titles Growth %","%"},
+				        {25, "Authors Growth %", "Authors Growth %","%"},
+				
+				        {30, "Inv Qty", "Inv Qty","Qty"},
+				        {31, "Inv Amt", "Inv Amt","Amount"},
+				        {32, "Qty Books Avg 1mth", "Qty Books Avg 1mth","Qty"},
+				        {33, "Qty Books Avg 3mth", "Qty Books Avg 3mth","Qty"},
+				        {34, "Inv Turnover", "Inv Turnover","Ratio"},
+				        {35, "Inv Turnaround", "Inv Turnaround","Ratio"},
+				
+				        {41, "Expenes", "Expenses","Amount"},
+				        {42, "Expenses %", "Expenses %","%"},
+				        {43, "Revenue less Exp", "Revenue less Exp","Amount"},
+				        {42, "Revenue less Exp %", "Revenue less Exp %","%"},
+				
+				        
+				        {81, "Impressions", "Impressions", "Qty"},
+				        {82, "Clicks", "Clicks", "Qty"},
+				        {83, "Conversions", "Conversions", "Qty"},
+				
+				        {86, "Conversion Value", "Conversion Value", "Amount"},
+				        {87, "Costs", "Costs", "Amount"},
+				
+				        {91, "Click through Rate %", "Click through Rate %", "%%"},
+				        {92, "Conversion Rate %", "Conversion Rate %", "%%"},
+				        {93, "ROAS", "ROAS", "Ratio"}
+				        
+				    }
+				)
+				in
+				    _KPI
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

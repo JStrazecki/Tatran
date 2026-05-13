@@ -1,0 +1,72 @@
+table 'Mapping Custom'
+	lineageTag: 96a9a4ad-5d12-4b3d-b410-5202127407da
+
+	column AccountA
+		dataType: string
+		lineageTag: 17b4934d-06a0-484c-a8e2-6091ff9d7f0f
+		summarizeBy: none
+		sourceColumn: AccountA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nazov
+		dataType: string
+		lineageTag: eaef471b-1eb7-4473-9ce6-a3ec14ad1249
+		summarizeBy: none
+		sourceColumn: Nazov
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 16050305-c6d7-45b5-91f8-7320c0592f75
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class
+		dataType: string
+		lineageTag: a9b2e805-3e41-45a9-b74b-1c4e22c5c83f
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBITDA
+		dataType: string
+		lineageTag: 1f2b7a0f-487b-48d0-b6fb-59833980fcd5
+		summarizeBy: none
+		sourceColumn: EBITDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Acc
+		dataType: string
+		lineageTag: c9db366e-ec4a-4bcf-8184-5d7230232ce7
+		summarizeBy: none
+		sourceColumn: Acc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Mapping Custom' = m
+		mode: import
+		queryGroup: Mappings
+		source =
+				let
+				    Source = SharePoint.Contents(Sharepoint),
+				    Documents = Source{[Name="Documents"]}[Content],
+				    _data = Documents{[Name="_data"]}[Content],
+				    #"Tatran_mapping xlsx" = _data{[Name="Tatran_mapping.xlsx"]}[Content],
+				    #"Imported Excel Workbook" = Excel.Workbook(#"Tatran_mapping xlsx"),
+				    Data_Sheet = #"Imported Excel Workbook"{[Item="Data",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Data_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"AccountA", type text}, {"Nazov", type text}, {"Category", type text}, {"Class", type text}, {"EBITDA", type text}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Changed Type", "Acc", each Text.Combine({[AccountA], [Nazov]}, " - "), type text)
+				in
+				    #"Inserted Merged Column"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

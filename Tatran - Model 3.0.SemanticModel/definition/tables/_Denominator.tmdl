@@ -1,0 +1,72 @@
+table _Denominator
+	lineageTag: 95ec82fb-1c6f-4c16-9c11-68d30af08be1
+
+	column ID
+		dataType: double
+		lineageTag: 19e52b2a-f104-4849-9ebe-51f08c8c537a
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Denominator
+		dataType: double
+		lineageTag: 703fd489-009c-4d92-a9f2-f0a62c5c2460
+		summarizeBy: sum
+		sourceColumn: Denominator
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Denominator Desc'
+		dataType: string
+		lineageTag: 5e0cc8f9-392b-4aed-91f8-5facb49552de
+		summarizeBy: none
+		sourceColumn: Denominator Desc
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Denominator Short'
+		dataType: string
+		lineageTag: ef2ca896-0ea8-43d0-a887-4f837de4bc03
+		summarizeBy: none
+		sourceColumn: Denominator Short
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Denominator = m
+		mode: import
+		queryGroup: System
+		source = ```
+				let
+				    Source = #table(
+				 type table
+				    [
+				        #"ID"=number,
+				        #"Denominator"=number, 
+				        #"Denominator Desc"=text,
+				        #"Denominator Short"=text 
+				    ], 
+				    {
+				        {1,1," ", " "},
+				        {2,1000, "thousands", "k"},
+				        {3,1000000, "millions", "m"}
+				    }
+				)
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

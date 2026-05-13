@@ -1,0 +1,473 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 74.681865957745458
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2077.1721621699603,
+            "y": 0
+          },
+          "nodeIndex": "_Currency",
+          "nodeLineageTag": "c2d19dda-bbef-4336-bae2-670010e9cce6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 2077.7641171699606,
+            "y": 344.00568234668037
+          },
+          "nodeIndex": "_Denominator",
+          "nodeLineageTag": "95ec82fb-1c6f-4c16-9c11-68d30af08be1",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 2651.9417485247213,
+            "y": 0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "fc5062de-5d65-4aba-aca7-c96ac38d6b75",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 2077.0513211699595,
+            "y": 169.36241134668012
+          },
+          "nodeIndex": "_Period",
+          "nodeLineageTag": "5f41bfaf-f22c-48b0-8cd0-d1be88662516",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 2660.7112092401585,
+            "y": 314.267899994165
+          },
+          "nodeIndex": "_Scenario",
+          "nodeLineageTag": "1fa4bab8-729c-4018-a4a1-2a0568fcebd3",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 2660.7821190337818,
+            "y": 519.14260261859113
+          },
+          "nodeIndex": "Exchange Rates",
+          "nodeLineageTag": "66a43357-abc3-4312-b373-35a3683e80dd",
+          "size": {
+            "height": 187.43122000000028,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "_Date",
+          "nodeLineageTag": "df6db1d4-6c2c-4c53-ba99-5deac5692cd9",
+          "size": {
+            "height": 305.314683,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 2660.7051939832463,
+            "y": 120.15963034668005
+          },
+          "nodeIndex": "_KPI",
+          "nodeLineageTag": "98b6bcda-2a45-44bc-a70d-4c0372f77c44",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2074.6836902807063,
+            "y": 533.50212334668038
+          },
+          "nodeIndex": "_Refresh",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 2357.54991416996,
+            "y": 4.749723836670114
+          },
+          "nodeIndex": "__def_Tables",
+          "nodeLineageTag": "003e785f-a2aa-4379-bcf4-8728e72e0ca5",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 2359.8717151699598,
+            "y": 231.50953183667025
+          },
+          "nodeIndex": "__def_Columns",
+          "nodeLineageTag": "f19e7cd3-6a09-4124-938e-aa5645825be8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 2360.4219551699593,
+            "y": 454.72621783667051
+          },
+          "nodeIndex": "__def_Measures",
+          "nodeLineageTag": "715f5e8f-84ea-49e7-8957-8e750768e32a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 2359.2006341699594,
+            "y": 679.71446483667069
+          },
+          "nodeIndex": "__def_Relationships",
+          "nodeLineageTag": "3879ff4c-be94-40d8-b76d-dd19851a6b5d",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 314.64773066678396,
+            "y": 0
+          },
+          "nodeIndex": "Clients",
+          "nodeLineageTag": "9e37100e-9ca4-4332-9ab5-3039f86aaaa2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 27
+        },
+        {
+          "location": {
+            "x": 63.462374743001817,
+            "y": 544.13256145734874
+          },
+          "nodeIndex": "Invoices",
+          "nodeLineageTag": "080cdbbe-d0d7-4563-be56-de3915f0a18f",
+          "size": {
+            "height": 682.47017514140816,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 327.96305686830664,
+            "y": 588.30333223089588
+          },
+          "nodeIndex": "Invoices Items",
+          "nodeLineageTag": "f2ec4e27-84e2-42fa-99a1-196925ba47dc",
+          "size": {
+            "height": 526.39419227777694,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 1141.7159196606133,
+            "y": 475.00658985639927
+          },
+          "nodeIndex": "Items Balances",
+          "nodeLineageTag": "f144ca77-011f-4991-b1c6-a6aa9ef76e60",
+          "size": {
+            "height": 517.06146304311767,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 1136.1746909274295,
+            "y": 0
+          },
+          "nodeIndex": "Items",
+          "nodeLineageTag": "caa5f310-8104-4cf9-90e0-c8bad69bdc1b",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 578.15127773868528,
+            "y": 0
+          },
+          "nodeIndex": "Channel",
+          "nodeLineageTag": "f5bf5613-8f08-4997-9e22-18f17aefeadb",
+          "size": {
+            "height": 291.41269660136766,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1756.8786609736912,
+            "y": 0
+          },
+          "nodeIndex": "Items Pricing Detail",
+          "size": {
+            "height": 766.35469568544147,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1450.0788733613633,
+            "y": 328.08241394582257
+          },
+          "nodeIndex": "Items Pricing",
+          "nodeLineageTag": "31c3a6d3-236f-4183-8cc7-d40172d92591",
+          "size": {
+            "height": 395.53357647464566,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 1444.5284083611507,
+            "y": 0
+          },
+          "nodeIndex": "Items Registry",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1452.6985353502153,
+            "y": 756.13439667967759
+          },
+          "nodeIndex": "Items Warehouses",
+          "nodeLineageTag": "11a61cc1-cea1-4e4e-95d2-9d979bfe0cab",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2661.9440134429547,
+            "y": 731.800550407154
+          },
+          "nodeIndex": "Dimensions",
+          "nodeLineageTag": "a1c955e6-0360-4a7c-9e20-1dde2cca9b97",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 2644.1446940695023,
+            "y": 900.49007503275993
+          },
+          "nodeIndex": "__def_Settings",
+          "nodeLineageTag": "15710f6b-4099-4887-8acc-abe5952ed783",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 2351.0917353299287,
+            "y": 904.58956928999942
+          },
+          "nodeIndex": "Refresh",
+          "nodeLineageTag": "7766aa70-6a84-40aa-983e-e02003ef4e01",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 604.48502580229933,
+            "y": 522.51197223334918
+          },
+          "nodeIndex": "Expenses",
+          "nodeLineageTag": "dd4267aa-3b77-4a1f-9043-9fbc9538d5fc",
+          "size": {
+            "height": 691.86508484092246,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 852.23881033126713,
+            "y": 0
+          },
+          "nodeIndex": "Expenses Categories",
+          "nodeLineageTag": "1ae35ccd-846c-4a12-92f2-cace4b3de0a4",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1733.0720273555769,
+            "y": 822.02800053857425
+          },
+          "nodeIndex": "Items Registry Validity Errors",
+          "nodeLineageTag": "c5d771f5-a3fb-4792-899a-017555cecb6c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2075.5399821346286,
+            "y": 697.25067074103526
+          },
+          "nodeIndex": "Marketing",
+          "nodeLineageTag": "19ce8b98-8e39-4db0-87f2-059a20bea426",
+          "size": {
+            "height": 407.10931919015616,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 880.425473276045,
+            "y": 522.49336048341206
+          },
+          "nodeIndex": "Journal",
+          "nodeLineageTag": "6bc638b6-45ab-4d5f-b43b-75ad29e2879d",
+          "size": {
+            "height": 579.04796315330145,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1048.846405135813,
+            "y": 1194.8473364125468
+          },
+          "nodeIndex": "Accounts",
+          "nodeLineageTag": "ba0cc2d2-f84f-4f63-8bba-61f312b6c511",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1124.5508983422865,
+            "y": 1506.4113282525238
+          },
+          "nodeIndex": "Mapping Custom",
+          "nodeLineageTag": "96a9a4ad-5d12-4b3d-b410-5202127407da",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 846.45064585515092,
+            "y": 1488.1908469710247
+          },
+          "nodeIndex": "Mapping Stat",
+          "nodeLineageTag": "f0097247-99c1-45ef-a7ff-5f16f59aa29f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2945.9440134429547,
+            "y": 746.09542348551236
+          },
+          "nodeIndex": "__def_Prompts",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50.346892102823112,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

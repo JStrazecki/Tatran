@@ -1,0 +1,81 @@
+table _Currency
+	lineageTag: c2d19dda-bbef-4336-bae2-670010e9cce6
+
+	column ID
+		dataType: double
+		lineageTag: ad74075c-2a10-4468-9cd0-72ad5420a691
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		lineageTag: 9b26dbe2-47ea-4510-92de-5a1df70f0038
+		summarizeBy: none
+		sourceColumn: Currency
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Desc'
+		dataType: string
+		lineageTag: 3e55973b-bab9-4df5-b206-a1ed0d5e3b6e
+		summarizeBy: none
+		sourceColumn: Currency Desc
+		sortByColumn: ID
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Code'
+		dataType: string
+		lineageTag: 77d57ea2-9541-4f83-bb0e-6432f385b99f
+		summarizeBy: none
+		sourceColumn: Currency Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Sign'
+		dataType: string
+		lineageTag: d7a4a9d9-ef5c-4eb0-9f36-f5578c508bc0
+		summarizeBy: none
+		sourceColumn: Currency Sign
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Currency = m
+		mode: import
+		queryGroup: System
+		source = ```
+				let
+				    Source = #table(
+				 type table
+				    [
+				        #"ID"=number,
+				        #"Currency"=text,
+				        #"Currency Code"=text,
+				        #"Currency Sign"=text,
+				        #"Currency Desc"=text
+				    ], 
+				    {
+				        {1,"Func", "Country", "", "Functional Currency"},
+				        {2,"Rept", "EUR", "€", "Reporting Currency"},
+				//        {3,"Fix", "GBP", "€", "Constant Plan Rate"},
+				//        {4,"Cons", "GBP", "€", "Consolidation Currency"},
+				        {5,"Trans", "EUR", "€", "Transaction Currency"}
+				    }
+				)
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,59 @@
+table _Period
+	lineageTag: 5f41bfaf-f22c-48b0-8cd0-d1be88662516
+
+	column ID
+		dataType: double
+		lineageTag: 9f176d28-27df-40b9-af98-0ba4bd7710fa
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Period
+		dataType: string
+		lineageTag: fc68361a-c5bd-4370-814e-2d39e89b6d61
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Desc'
+		dataType: string
+		lineageTag: 055c0ed2-77e0-448b-a2c1-e53783923292
+		summarizeBy: none
+		sourceColumn: Period Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Period = m
+		mode: import
+		queryGroup: System
+		source = ```
+				let
+				    Source = #table(
+				 type table
+				    [
+				        #"ID"=number,
+				        #"Period"=text, 
+				        #"Period Desc"=text
+				    ], 
+				    {
+				        {1,"Period", "Period to Date"},
+				        {2,"WTD", "Week to Date"},
+				        {3,"MTD", "Month to Date"},
+				        {4,"QTD", "Quarter to Date"},
+				        {5,"YTD", "Year to Date"},
+				        {6,"LTM", "Last 12 Mths"},
+				        {7,"HTD", "History to Date"}
+				    }
+				)
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

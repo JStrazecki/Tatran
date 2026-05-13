@@ -1,0 +1,86 @@
+relationship 200bc26b-13a6-cef8-9d12-acdc9422f76b
+	fromColumn: Invoices.accounting_date
+	toColumn: _Date.Date
+
+relationship 726fa401-d786-a854-e7b0-e0afa43cfd9c
+	fromColumn: 'Invoices Items'.invoice_id
+	toColumn: Invoices.id
+
+relationship 1809e5e1-095e-d036-d740-907767eb6aa8
+	fromColumn: Invoices.client_id
+	toColumn: Clients.id
+
+relationship 51d65ada-d7f5-de80-0313-5e9eec4c432c
+	fromColumn: Items.'Kniha Id'
+	toColumn: 'Items Registry'.'Kniha Id'
+
+relationship 7b2718d4-7320-297d-7a7c-35521d1fbe99
+	fromColumn: 'Items Balances'.sku
+	toColumn: Items.sku
+
+relationship 6a9c115a-a1ad-a60a-a08f-e8df912c6f59
+	fromColumn: 'Items Balances'.Date
+	toColumn: _Date.Date
+
+relationship 9cad4598-4cbe-0035-30f3-4ebd8377c397
+	fromColumn: Invoices.Distributor
+	toColumn: Channel.Distributor
+
+relationship dfadc485-ac5b-4bb4-a8fc-87c64e9ec730
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Items.sku
+	toColumn: 'Items Pricing'.sku
+
+relationship e356475e-105c-a4ed-243c-b8adcb82887f
+	fromColumn: 'Items Pricing Detail'.SKU
+	toColumn: Items.sku
+
+relationship 2614bc26-9f1f-5e21-14b7-e0e01b470bb4
+	fromColumn: 'Items Balances'.Warehouse
+	toColumn: 'Items Warehouses'.Warehouse
+
+relationship e99eae40-d3e7-4e67-bdab-13c5c0b9fa47
+	fromColumn: 'Invoices Items'.sku
+	toColumn: Items.sku
+
+relationship 0050117e-d903-1dbb-9141-55be69ff3c7c
+	fromColumn: Expenses.client_id
+	toColumn: Clients.id
+
+relationship 48feb3f6-ef86-0fd9-27dd-d6142a7867be
+	fromColumn: Expenses.accounting_date
+	toColumn: _Date.Date
+
+relationship d5ba5637-4c9b-7f27-b5f0-8d53c52bc291
+	fromColumn: Expenses.category_id
+	toColumn: 'Expenses Categories'.id
+
+relationship d55ad6d3-4ea3-cb27-b772-91654a4634c4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Items.sku
+	toColumn: 'Items Registry Validity Errors'.'ISBN kniha'
+
+relationship 9d55c850-77c3-f1a5-0cdb-a88fea239c4a
+	fromColumn: Marketing.date
+	toColumn: _Date.Date
+
+relationship 73e48955-4da7-c362-eef8-268169470e7e
+	fromColumn: Journal.'Date Accounting'
+	toColumn: _Date.Date
+
+relationship f609afb9-def2-8720-6099-7bfbaa0b9634
+	fromColumn: Journal.'Account Id'
+	toColumn: Accounts.'Account Id'
+
+relationship a3437748-3729-ae12-3a87-6902d8052a5e
+	fromColumn: Accounts.'Account Map'
+	toColumn: 'Mapping Stat'.Account
+
+relationship db015cfe-3c25-655c-cf87-2b7a83447337
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Accounts.'Account Id'
+	toColumn: 'Mapping Custom'.AccountA
+

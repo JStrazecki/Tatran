@@ -1,0 +1,74 @@
+table Dimensions
+	lineageTag: a1c955e6-0360-4a7c-9e20-1dde2cca9b97
+
+	column Dimensions
+		lineageTag: 25f80fa4-c09b-47f4-9aeb-dba604d498ab
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Dimensions Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Dimensions Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dimensions Fields'
+		isHidden
+		lineageTag: 820ed170-2c9f-448d-9948-0c464848ceb0
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Dimensions Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dimensions Order'
+		isHidden
+		formatString: 0
+		lineageTag: 594ca9ae-ac51-42f6-a6f4-764a17d35604
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: 9429a0bb-36c5-4388-84b2-9c048be01436
+		summarizeBy: none
+		sourceColumn: [Value4]
+		sortByColumn: 'Category Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Order'
+		isHidden
+		formatString: 0
+		lineageTag: ed148e30-0295-4a97-b467-0e5387b9d363
+		summarizeBy: sum
+		sourceColumn: [Value5]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dimensions = calculated
+		mode: import
+		source =
+				{
+				    ("Channel", NAMEOF('Channel'[Channel]), 0, "Distribution", 0),
+				    ("Distributor", NAMEOF('Channel'[Distributor]), 1, "Distribution", 0),
+				    ("Country", NAMEOF(Invoices[Currency]), 2, "Geography", 1),
+				    ("Country", NAMEOF('Clients'[Country]), 3, "Geography", 1),
+				    ("City", NAMEOF('Clients'[City]), 4, "Geography", 1),
+				    ("Item Type", NAMEOF('Invoices Items'[Item Type]), 5, "Products", 2),
+				    ("Genre", NAMEOF('Items'[Genre]), 6, "Products", 2),
+				    ("Author", NAMEOF('Items'[Author]), 7, "Products", 2),
+				    ("Item", NAMEOF('Items'[Item]), 8, "Products", 2),
+				    ("Item Name", NAMEOF('Items'[Item]), 9, "Item", 3),
+				    ("Year Published", NAMEOF(Items[Year Published]), 10, "Year Published", 4)
+				}
+
+	annotation PBI_Id = 9f4945a4ce71463984e5432328c46ad7
+

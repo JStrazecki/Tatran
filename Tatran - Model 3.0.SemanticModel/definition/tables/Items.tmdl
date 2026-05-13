@@ -1,0 +1,148 @@
+/// _AI: Dimensional Table: Core Item registry listing all items with respective parameters (multiple sources joined to create registry)
+table Items
+	lineageTag: caa5f310-8104-4cf9-90e0-c8bad69bdc1b
+
+	/// _AI: CORE ITEM ID = SKU or ISIN
+	column sku
+		dataType: string
+		lineageTag: eb66c0a6-50fc-40e2-af53-bbac2438ac37
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Item Name
+	column 'Item Name'
+		dataType: string
+		lineageTag: 23f74062-e762-424d-8d2a-c83de1ff2e61
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Secondary Item ID used if SKU not available - used mostly for SKU lookup and validation devised from item name
+	column rawname
+		dataType: string
+		lineageTag: 42b2e854-99da-47c3-a8a0-7d8c7b128fee
+		summarizeBy: none
+		sourceColumn: rawname
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Book Item Type
+	column 'Item Type'
+		dataType: string
+		lineageTag: 11f207d5-8ace-4400-b635-9f0bfc02e7a7
+		summarizeBy: none
+		sourceColumn: Item Type
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Item Name - as per original data source used
+	column 'Item Name Original'
+		dataType: string
+		lineageTag: 7d58dd15-5bb1-4694-b993-cd6e0fc26c96
+		summarizeBy: none
+		sourceColumn: Item Name Original
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Book Author
+	column Author
+		dataType: string
+		lineageTag: 66672900-b080-4de8-abda-5df18fff42df
+		summarizeBy: none
+		sourceColumn: Author
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Book Genre
+	column Genre
+		dataType: string
+		lineageTag: 0fca6468-b667-4363-a298-8dfce9e1b3a1
+		summarizeBy: none
+		sourceColumn: Genre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Item Id for supporting Item Registry table with additional details
+	column 'Kniha Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: d2cdb1bf-06c5-463e-b6f1-cba5f6665610
+		summarizeBy: none
+		sourceColumn: Kniha Id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: originating source for the item 
+	column _source
+		dataType: string
+		lineageTag: b4adc742-c75e-491d-b210-f6ff8432a641
+		summarizeBy: none
+		sourceColumn: _source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Published'
+		dataType: int64
+		formatString: 0
+		lineageTag: b0ae4d33-e608-486f-8be8-dcd715093873
+		summarizeBy: sum
+		sourceColumn: Year Published
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: ITEM SKU and NAME - Key item parameter, used in reporting in most of dimensions
+	column Item
+		dataType: string
+		lineageTag: 290dee16-4e77-4fe6-aa5c-5ce509d72a1b
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rank Last 3mth' = RANKX(Items,[Qty Books Mth Avg Last 3],,DESC,Dense)
+		formatString: #,0
+		lineageTag: 4f273e6f-65e2-4a01-9f33-b06c3c722d1b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rank Last 1mth' = RANKX(Items,[Qty Books Mth Avg Last 1],,DESC,Dense)
+		formatString: #,0
+		lineageTag: b0efd43d-cf51-4b61-9c39-925922df81e3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Text Range'
+		dataType: string
+		lineageTag: c1129939-ef36-4612-bd86-39347aa3ecf9
+		summarizeBy: none
+		sourceColumn: Text Range
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Items = m
+		mode: import
+		queryGroup: Outputs
+		source =
+				let
+				    Source = Table.Combine({#"Items Knihy", #"Items Invoices", #"Items Registry Stock", #"Items Hist"}),
+				    Buffer = Table.Buffer(Source),
+				    #"Removed Duplicates" = Table.Distinct(Buffer, {"sku"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Duplicates",{{"sku", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [sku] <> null and [sku] <> ""),
+				    #"Trimmed Text" = Table.TransformColumns(#"Filtered Rows",{{"Author", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"Author", Text.Clean, type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Cleaned Text",{{"name", "Item Name"}, {"Name orig", "Item Name Original"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Item", each [sku] & " - "  & [Item Name]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Item", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

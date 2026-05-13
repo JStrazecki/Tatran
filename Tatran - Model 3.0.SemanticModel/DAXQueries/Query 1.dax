@@ -1,0 +1,27 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+
+// Select "Run" to try this sample DAX query.
+EVALUATE
+    CALCULATETABLE(
+        SELECTCOLUMNS(__def_Tables, [Name], [Description]),
+        NOT(ISBLANK(__def_Tables[Description]))
+    )
+
+EVALUATE
+    CALCULATETABLE(
+        SELECTCOLUMNS(__def_Columns, [Table], [Name], [Description]),
+        NOT(ISBLANK(__def_Columns[Description]))
+    )
+
+EVALUATE
+    CALCULATETABLE(
+        SELECTCOLUMNS(__def_Measures, [Name], [Description], [DisplayFolder]),
+        NOT(ISBLANK(__def_Measures[Description]))
+    )
+
+EVALUATE
+    CALCULATETABLE(
+        SELECTCOLUMNS(__def_Relationships, [Relationship]),
+        __def_Relationships[IsActive] = TRUE()
+    )

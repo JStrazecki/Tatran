@@ -1,0 +1,35 @@
+table Refresh
+	lineageTag: 7766aa70-6a84-40aa-983e-e02003ef4e01
+
+	column value
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9747c554-15aa-4119-b719-b3529751468f
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column item
+		dataType: string
+		lineageTag: 0062fb5c-cfa5-4571-b5e7-c6301ac78667
+		summarizeBy: none
+		sourceColumn: item
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Refresh = m
+		mode: import
+		queryGroup: System
+		source =
+				let
+				    Source = #table(type table[Last Refresh=datetime], {{DateTime.LocalNow()}}),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Last Refresh", "value"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "item", each "cutoff")
+				in
+				    #"Added Custom"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,492 @@
+table 'Items Pricing Detail'
+	lineageTag: 087e688f-8920-4459-9f9a-13be9c21b34d
+
+	column 'Poradie v čase'
+		dataType: int64
+		formatString: 0
+		lineageTag: d49e8573-0858-4069-bb68-e785e984e9ad
+		summarizeBy: sum
+		sourceColumn: Poradie v čase
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOTLAČ
+		dataType: string
+		lineageTag: 63a60ac0-ae1c-4c8f-9e44-284d90e96191
+		summarizeBy: none
+		sourceColumn: DOTLAČ
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROK
+		dataType: int64
+		formatString: 0
+		lineageTag: 70f79b92-0218-4229-99c1-abf2da6c90e0
+		summarizeBy: sum
+		sourceColumn: ROK
+
+		annotation SummarizationSetBy = Automatic
+
+	column TITUL
+		dataType: string
+		lineageTag: 3e17cdf3-ffe7-42fb-a342-3ad1964a400b
+		summarizeBy: none
+		sourceColumn: TITUL
+
+		annotation SummarizationSetBy = Automatic
+
+	column MENA
+		dataType: string
+		lineageTag: 66ab5ad8-1903-41ae-8903-8d8de603e148
+		summarizeBy: none
+		sourceColumn: MENA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: ab5676df-8ebc-44f5-a926-d983f7971d6f
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREKLAD
+		dataType: double
+		formatString: #,0
+		lineageTag: 744c3ff7-e1ee-4a12-894d-0ad745d9ca0c
+		summarizeBy: sum
+		sourceColumn: PREKLAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column GRAFIKA
+		dataType: double
+		formatString: #,0
+		lineageTag: 14de7033-58c3-4c10-99f4-8fb1cbcc824c
+		summarizeBy: sum
+		sourceColumn: GRAFIKA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column REDAKCIA
+		dataType: double
+		formatString: #,0
+		lineageTag: 855b6580-f1e4-422f-b8be-b5e73ec0964b
+		summarizeBy: sum
+		sourceColumn: REDAKCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'TECH. SPRAC.'
+		dataType: double
+		formatString: #,0
+		lineageTag: 776a100c-573f-4fdc-9691-02e82a576d17
+		summarizeBy: sum
+		sourceColumn: TECH. SPRAC.
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'TLAČ DÁTA'
+		dataType: double
+		formatString: #,0
+		lineageTag: 1b8a219d-dcec-46bc-bb48-ca353a372c57
+		summarizeBy: sum
+		sourceColumn: TLAČ DÁTA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column GRANT
+		dataType: double
+		lineageTag: 7ead5f1b-ce37-44e7-82b8-d5b392180b15
+		summarizeBy: sum
+		sourceColumn: GRANT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CO2 neutral'
+		dataType: double
+		formatString: #,0
+		lineageTag: a1f52d17-1598-4b1d-aab6-f49b7f9b58d6
+		summarizeBy: sum
+		sourceColumn: CO2 neutral
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column NÁKLAD
+		dataType: double
+		formatString: #,0
+		lineageTag: 2be6f48d-ba93-4eb7-9d6a-468936c7410f
+		summarizeBy: sum
+		sourceColumn: NÁKLAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TLAČ/KS
+		dataType: double
+		lineageTag: 7be45e66-564a-4c36-a4d1-6f426aebbc2f
+		summarizeBy: sum
+		sourceColumn: TLAČ/KS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PROVÍZA
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d16bafc4-cb28-4b5b-b919-d4294074814c
+		summarizeBy: sum
+		sourceColumn: PROVÍZA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'POČET STRÁN'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 617c485f-b3cf-40e1-98f5-50f05b178c8f
+		summarizeBy: sum
+		sourceColumn: POČET STRÁN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NÁKLAD NA TITUL'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 809f82da-5d47-4b09-81ce-2eb75daeab2d
+		summarizeBy: sum
+		sourceColumn: NÁKLAD NA TITUL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NÁKLAD NA TITUL/KS'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ae486ed6-10dc-47c8-ab2d-38ab6ac07313
+		summarizeBy: sum
+		sourceColumn: NÁKLAD NA TITUL/KS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MOC S DPH'
+		dataType: double
+		lineageTag: 360193f8-ac0b-4e79-923e-94ca46c39e90
+		summarizeBy: sum
+		sourceColumn: MOC S DPH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'MOC BEZ DPH'
+		dataType: double
+		lineageTag: 7eacb9ba-317c-4e9e-829d-eb9d8cc70159
+		summarizeBy: sum
+		sourceColumn: MOC BEZ DPH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PROVÍZA_1
+		dataType: double
+		lineageTag: ddde7b8c-3542-4d86-9006-1cc053e7e108
+		summarizeBy: sum
+		sourceColumn: PROVÍZA_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RABAT
+		dataType: double
+		lineageTag: b90bf38b-9fd4-404c-abdc-92d37ee58fe9
+		summarizeBy: sum
+		sourceColumn: RABAT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TRŽBA
+		dataType: double
+		lineageTag: e0d47d87-22d8-40bd-81c6-7fac32155fae
+		summarizeBy: sum
+		sourceColumn: TRŽBA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'ČISTÝ ZISK'
+		dataType: double
+		lineageTag: d189a8a1-99c7-44a1-952d-7d54a7d51819
+		summarizeBy: sum
+		sourceColumn: ČISTÝ ZISK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% ZISK'
+		dataType: double
+		lineageTag: 996c250b-fb43-4cd8-8e72-e6161ef2b671
+		summarizeBy: sum
+		sourceColumn: % ZISK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'TRŽBY NA TITUL'
+		dataType: double
+		lineageTag: 6205c3fb-6a65-41a3-bab9-ffc741aee35d
+		summarizeBy: sum
+		sourceColumn: TRŽBY NA TITUL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'ZISK NA TITUL'
+		dataType: double
+		lineageTag: da093f3e-ceb8-457a-9cb2-cab324b9e2c9
+		summarizeBy: sum
+		sourceColumn: ZISK NA TITUL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ROI
+		dataType: double
+		lineageTag: 8de5c926-f062-4ce6-9d1f-f4e5240e7340
+		summarizeBy: sum
+		sourceColumn: ROI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'BREAK POINT'
+		dataType: double
+		lineageTag: 3f68657a-353e-49e4-9b28-f9596451d459
+		summarizeBy: sum
+		sourceColumn: BREAK POINT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% BREAK POINT'
+		dataType: double
+		lineageTag: 97e31170-854c-4b17-bcef-5829be097da4
+		summarizeBy: sum
+		sourceColumn: % BREAK POINT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PROVÍZIA
+		dataType: double
+		lineageTag: d2076e8a-d8ac-48d7-83a3-19811976f214
+		summarizeBy: sum
+		sourceColumn: PROVÍZIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'ZÁLOHA ZA PRÁVA'
+		dataType: double
+		formatString: #,0
+		lineageTag: 0a5b6929-6978-4c5d-b086-1bfb0b4acbef
+		summarizeBy: sum
+		sourceColumn: ZÁLOHA ZA PRÁVA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column '% Zalohy'
+		dataType: double
+		lineageTag: 9fb6d6f5-b4b2-4138-a31b-6f44e40e8450
+		summarizeBy: sum
+		sourceColumn: % Zalohy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% PREKLAD'
+		dataType: double
+		lineageTag: 2758dd3f-1526-4c9d-807f-72645f13c8c4
+		summarizeBy: sum
+		sourceColumn: % PREKLAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% REDAKCIA'
+		dataType: double
+		lineageTag: 19ad2a61-15bd-4adc-85d5-a08b238215ad
+		summarizeBy: sum
+		sourceColumn: % REDAKCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% TLAČOVÉ PODKLADY'
+		dataType: double
+		lineageTag: c84804d5-3f96-4f07-881d-58f7ee6a1c2e
+		summarizeBy: sum
+		sourceColumn: % TLAČOVÉ PODKLADY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% TLAČ'
+		dataType: double
+		lineageTag: 3e6064b6-74b8-4d46-a69d-5d338635559c
+		summarizeBy: sum
+		sourceColumn: % TLAČ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PREDAJ
+		dataType: double
+		lineageTag: 31e3c6aa-57d7-48ef-9ba8-25a5e88350ae
+		summarizeBy: sum
+		sourceColumn: PREDAJ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% PREDAJ'
+		dataType: double
+		lineageTag: 22c8e389-f218-4dcc-bd1f-4628c9f9dcb7
+		summarizeBy: sum
+		sourceColumn: % PREDAJ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'REAL TRŽBA'
+		dataType: double
+		lineageTag: ee59bb9b-2052-4e9d-85dc-61c3a04bba84
+		summarizeBy: sum
+		sourceColumn: REAL TRŽBA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'REAL ZISK'
+		dataType: double
+		lineageTag: 4202ea04-ee47-4e03-bf4f-c09adae45b0a
+		summarizeBy: sum
+		sourceColumn: REAL ZISK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'REAL ROI'
+		dataType: double
+		lineageTag: dd40c07f-e7fb-4406-812f-ef4bb7be3106
+		summarizeBy: sum
+		sourceColumn: REAL ROI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rawname
+		dataType: string
+		lineageTag: f8a69936-91c2-4f48-a031-0e007727754c
+		summarizeBy: none
+		sourceColumn: rawname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Cost'
+		dataType: double
+		formatString: #,0
+		lineageTag: f4f5abfb-81f6-43c3-a459-701af5ee20c0
+		summarizeBy: sum
+		sourceColumn: Total Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Validity
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b0e041b3-c361-462a-be41-71d2cedf23b5
+		summarizeBy: none
+		sourceColumn: Validity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Production Cost'
+		dataType: double
+		formatString: #,0
+		lineageTag: 28e80757-e5a1-460e-802a-183f8e8a2270
+		summarizeBy: sum
+		sourceColumn: Production Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition 'Items Pricing Detail' = m
+		mode: import
+		queryGroup: Outputs
+		source =
+				let
+				    Source = #"Items Pricing Source",
+				    #"Filtered Rows" = Table.SelectRows(Source, each [TITUL] <> null and [TITUL] <> ""),
+				    #"Sorted Rows" = Table.Sort(#"Filtered Rows",{{"ROK", Order.Ascending}, {"Poradie v čase", Order.Ascending}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Sorted Rows",{{"TITUL", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"TITUL", Text.Clean, type text}}),
+				    #"Invoked Custom Function" = Table.AddColumn(#"Cleaned Text", "rawname", each fxRawname([TITUL])),
+				    #"Replaced Value" = Table.ReplaceValue(#"Invoked Custom Function",null,0,Replacer.ReplaceValue,{"PREKLAD", "GRAFIKA", "REDAKCIA", "TECH. SPRAC.", "TLAČ DÁTA", "GRANT", "CO2 neutral", "NÁKLAD", "TLAČ/KS", "PROVÍZA"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","",0,Replacer.ReplaceValue,{"PREKLAD", "GRAFIKA", "REDAKCIA", "TECH. SPRAC.", "TLAČ DÁTA", "GRANT", "CO2 neutral", "NÁKLAD", "TLAČ/KS", "PROVÍZA"}),
+				    #"Added Custom1" = Table.AddColumn(#"Replaced Value1", "Production Cost", each ([PREKLAD]+[GRAFIKA]+[REDAKCIA])*-1),
+				    #"Added Custom" = Table.AddColumn(#"Added Custom1", "Total Cost", each ([PREKLAD]+[GRAFIKA]+[REDAKCIA]+[#"TECH. SPRAC."]+[TLAČ DÁTA]+[CO2 neutral]+([NÁKLAD]*[#"TLAČ/KS"]))*-1),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Total Cost", type number}, {"rawname", type text}, {"Production Cost", type number}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Changed Type",{{"SKU", Text.Trim, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text1",{{"SKU", Text.Clean, type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Cleaned Text1",{{"CO2 neutral", type number}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

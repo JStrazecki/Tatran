@@ -1,0 +1,656 @@
+expression Server =
+		let
+		    Source = "onetribeuk.database.windows.net"
+		in
+		    Source
+	lineageTag: b12ffd1b-c136-4138-b4d9-3f122a433a1d
+	queryGroup: System
+
+	annotation PBI_ResultType = Text
+
+expression Sharepoint = "https://onetribesk.sharepoint.com/sites/tatran"
+	lineageTag: 5ef57172-4e85-499a-a131-00d2c5800049
+	queryGroup: System
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression Client = "tatran"
+	lineageTag: edeedaa3-dff4-4c62-a133-6966a4691808
+	queryGroup: System
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression fxLoadXLS = ```
+		let
+		    Source = (SourceFile as table) => 
+		    
+		    let
+		
+		        #"Removed Top Rows" = Table.Skip(SourceFile,6),
+		        #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true])
+		    in
+		        #"Promoted Headers"
+		
+		in 
+		    Source
+		```
+	lineageTag: 967b1926-dc8c-4bba-bc0b-480549004364
+	queryGroup: System
+
+	annotation PBI_ResultType = Exception
+
+expression Cutoff = #date(2025, 8, 31)
+	lineageTag: 69fa5d05-6e3f-4246-8571-77d324da08a6
+	queryGroup: System
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Date
+
+expression fxIsDigits =
+		let
+		    Source = (txt as text) as logical =>
+		    let
+		        onlyDigits = Text.Select(txt, {"0".."9"})
+		    in
+		        Text.Length(onlyDigits) = Text.Length(txt)
+		in
+		    Source
+	lineageTag: fa824100-8328-4a4d-8099-cd6c0ad9a4ff
+	queryGroup: System
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression mag_stock =
+		let
+		    tableSK = Sql.Database(#"Server", #"Client"),
+		    mag_stock1 = tableSK{[Schema="mag",Item="stock"]}[Data]
+		in
+		    mag_stock1
+	lineageTag: 6604c327-6d9b-42fd-87da-eb2527e12e44
+	queryGroup: SQL
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression mag_stock_period =
+		let
+		    tableSK = Sql.Database(#"Server", #"Client"),
+		    mag_stock_period1 = tableSK{[Schema="mag",Item="stock_period"]}[Data],
+		    #"Renamed Columns" = Table.RenameColumns(mag_stock_period1,{{"period", "changed_at"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: af38b834-1e89-4376-a0d4-1e1940316983
+	queryGroup: SQL
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression _Ratios = ```
+		let
+		    Source = #table(
+		 type table
+		    [
+		        #"ID"=number,
+		        #"Ratio"=text, 
+		        #"Ratio Description"=text,
+		        #"Format"=text
+		    ], 
+		 {
+		        {1,"Debt to Assets", "Debt- Debt to Assets", "Ratio"},
+		        {2,"Debt to Equity", "Debt - Debt to Equity", "Ratio"},
+		        {3,"Leverage", "Debt - Leverage", "Ratio"},
+		        {4,"ROCE", "Investment - Return on Capital Employed", "Ratio"},
+		        {5,"ROI", "Investment - Return on Investment", "Ratio"},
+		        {6,"Cash Ratio", "Liquidity - Cash Ratio", "Ratio"},
+		        {7,"Quick Ratio", "Liquidity - Quick Ratio", "Ratio"},
+		        {8,"Current Ratio", "Liquidity - Current Ratio", "Ratio"},
+		        {9,"EBITDA", "Profitability - EBITDA %", "%"},
+		        {10,"Gross Profit", "Profitability - Gross Profit %", "%"},
+		        {11,"Net Profit", "Profitability - Net Profit %", "%"}
+		    }
+		)
+		in
+		    Source
+		```
+	lineageTag: 810139de-4d84-4117-ae7e-516c72c65d8e
+	queryGroup: Mappings
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'SQL Source' =
+		let
+		    tableSK = Sql.Database(#"Server", #"Client")
+		in
+		    tableSK
+	lineageTag: 751f2279-099e-44dd-9381-ed8d704740dc
+	queryGroup: SQL
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Items Registry Stock' =
+		let
+		    tableSK = Sql.Database(#"Server", #"Client"),
+		    mag_product1 = tableSK{[Schema="mag",Item="product"]}[Data],
+		    #"Added Custom" = Table.AddColumn(mag_product1, "rawname", each fxRawname([name])),
+		    #"Invoked Custom Function" = Table.AddColumn(#"Added Custom", "sku new", each fxClean([sku])),
+		    #"Removed Columns" = Table.RemoveColumns(#"Invoked Custom Function",{"sku"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"sku new", "sku"}}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"sku", "name", "rawname"}),
+		    #"Added Custom2" = Table.AddColumn(#"Removed Other Columns", "_source", each "c_items"),
+		    #"Removed Duplicates" = Table.Distinct(#"Added Custom2", {"sku"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Duplicates",{{"_source", type text}, {"rawname", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: bb0d672a-1cba-4ad2-8a9a-9cb257a362da
+	queryGroup: SQL
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression ClientMapping =
+		let
+		    Source = SharePoint.Contents(Sharepoint),
+		    Documents = Source{[Name="Documents"]}[Content],
+		    _data = Documents{[Name="_data"]}[Content],
+		    #"Tatran_mapping xlsx" = _data{[Name="Tatran_mapping.xlsx"]}[Content],
+		    #"Imported Excel" = Excel.Workbook(#"Tatran_mapping xlsx"),
+		    ClientsMap_Table = #"Imported Excel"{[Item="ClientsMap",Kind="Table"]}[Data]
+		in
+		    ClientsMap_Table
+	lineageTag: a670caeb-f805-41bb-ad31-b769e2b57424
+	queryGroup: Mappings
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression fxRawname =
+		// fxCleanText
+		(Texto as nullable text) as nullable text =>
+		let
+		    ReplaceList = {
+		        {"à","a"},{"á","a"},{"â","a"},{"ã","a"},{"ä","a"},
+		        {"è","e"},{"é","e"},{"ê","e"},{"ë","e"},
+		        {"ì","i"},{"í","i"},{"î","i"},{"ï","i"},
+		        {"ò","o"},{"ó","o"},{"ô","o"},{"õ","o"},{"ö","o"},
+		        {"ù","u"},{"ú","u"},{"û","u"},{"ü","u"},
+		        {"À","A"},{"Á","A"},{"Â","A"},{"Ã","A"},{"Ä","A"},
+		        {"È","E"},{"É","E"},{"Ê","E"},{"Ë","E"},
+		        {"Ì","I"},{"Í","I"},{"Î","I"},{"Ï","I"},
+		        {"Ò","O"},{"Ó","O"},{"Ô","O"},{"Õ","O"},{"Ö","O"},
+		        {"Ù","U"},{"Ú","U"},{"Û","U"},{"Ü","U"},
+		        {"ç","c"},{"Ç","C"},{"ñ","n"},{"Ñ","N"},
+		        {"š","s"},{"Š","S"},{"č","c"},{"Č","C"},
+		        {"ľ","l"},{"Ľ","L"},{"ť","t"},{"Ť","T"},
+		        {"ž","z"},{"Ž","Z"},{"ý","y"},{"Ý","Y"},{"ň","n"}
+		    },
+		    normalized =
+		        if Texto = null then
+		            null
+		        else
+		            Text.Combine(List.ReplaceMatchingItems(Text.ToList(Texto), ReplaceList)),
+		
+		    // keep only A–Z, a–z, 0–9, then uppercase
+		    cleaned =
+		        if normalized = null then
+		            null
+		        else
+		            Text.Upper(
+		                Text.Select(normalized, {"A".."Z","a".."z","0".."9"})
+		            )
+		in
+		    cleaned
+	lineageTag: 00c2a28f-41ef-4018-851c-8a340140a529
+	queryGroup: System
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression 'Items Invoices' =
+		let
+		    Source = #"Invoices Items",
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"sku", "name", "rawname", "Item Type"}),
+		    #"Inserted Text Range" = Table.AddColumn(#"Removed Other Columns", "Text Range", each Text.Middle([sku], 13, 6), type text),
+		    #"Added Conditional Column" = Table.AddColumn(#"Inserted Text Range", "name new", each if [sku] = "Ebooks" then "Ebooks" else if [sku] = "Bundles" then "Bundles" else [name]),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Conditional Column",{"name"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"name new", "name"}}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"name", type text}}),
+		    #"Removed Duplicates" = Table.Distinct(#"Changed Type1", {"sku"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Duplicates", "_source", each "b_invoices"),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"_source", type text}, {"rawname", type text}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [sku] <> null and [sku] <> "")
+		in
+		    #"Filtered Rows"
+	lineageTag: c322509b-7a22-4928-8efc-fc1e5ee83fbc
+	queryGroup: SQL
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Items Pricing Source' =
+		let
+		    Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1ZtY5D07nn_dJ1AJFs76XCVsDGUdNqbspvrhDgCXH07o"),
+		    DATA_Table = Source{[name="DATA",ItemKind="Table"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(DATA_Table, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Poradie v čase", Int64.Type}, {"DOTLAČ", type text}, {"ROK", Int64.Type}, {"TITUL", type text}, {"MENA", type text}, {"SKU", type text}, {"PREKLAD", type number}, {"GRAFIKA", type number}, {"REDAKCIA", type number}, {"TECH. SPRAC.", type number}, {"TLAČ DÁTA", type number}, {"GRANT", type number}, {"NÁKLAD", Int64.Type}, {"TLAČ/KS", type number}, {"PROVÍZA", type number}, {"POČET STRÁN", Int64.Type}, {"NÁKLAD NA TITUL", type number}, {"NÁKLAD NA TITUL/KS", type number}, {"MOC S DPH", type number}, {"MOC BEZ DPH", type number}, {"PROVÍZA_1", type number}, {"RABAT", type number}, {"TRŽBA", type number}, {"ČISTÝ ZISK", type number}, {"% ZISK", type number}, {"TRŽBY NA TITUL", type number}, {"ZISK NA TITUL", type number}, {"ROI", type number}, {"BREAK POINT", type number}, {"% BREAK POINT", type number}, {"PROVÍZIA", type number}, {"ZÁLOHA ZA PRÁVA", type number}, {"% Zalohy", type number}, {"% PREKLAD", type number}, {"% REDAKCIA", type number}, {"% TLAČOVÉ PODKLADY", type number}, {"% TLAČ", type number}, {"PREDAJ", type number}, {"% PREDAJ", type number}, {"REAL TRŽBA", type number}, {"REAL ZISK", type number}, {"REAL ROI", type number}}),
+		    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"SKU"}, #"Items Registry Validity", {"sku"}, "TATRAN KNIHY Platnost", JoinKind.LeftOuter),
+		    #"Expanded TATRAN KNIHY Platnost" = Table.ExpandTableColumn(#"Merged Queries", "TATRAN KNIHY Platnost", {"Validity"}, {"Validity"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Expanded TATRAN KNIHY Platnost", each [NÁKLAD] <> null and [NÁKLAD] <> ""),
+		    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [NÁKLAD] <> 0)
+		in
+		    #"Filtered Rows1"
+	lineageTag: c9dc2145-9452-4abf-a7f6-6715a1e70793
+	queryGroup: Google
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Items Registry Validity' =
+		let
+		    Source = #"Items Registry",
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"ISBN kniha", "Platnosť zmluvy"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"ISBN kniha", type text}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [Platnosť zmluvy] <> null and [Platnosť zmluvy] <> ""),
+		    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows", each [ISBN kniha] <> null and [ISBN kniha] <> ""),
+		    #"Parsed Date" = Table.TransformColumns(#"Filtered Rows2",{{"Platnosť zmluvy", each Date.From(DateTimeZone.From(_)), type date}}),
+		    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Parsed Date", {"Platnosť zmluvy"}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Removed Errors", each [ISBN kniha] <> null and [ISBN kniha] <> ""),
+		    #"Sorted Rows" = Table.Sort(#"Filtered Rows1",{{"Platnosť zmluvy", Order.Descending}}),
+		    Buffer = Table.Buffer(#"Sorted Rows"),
+		    #"Removed Duplicates" = Table.Distinct(Buffer, {"ISBN kniha"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"ISBN kniha", "sku"}, {"Platnosť zmluvy", "Validity"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: b32c7ba4-4493-4935-b577-f732fa0daadc
+	queryGroup: Google
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression fxClean = ```
+		// fxCleanText
+		(Texto as nullable text) as nullable text =>
+		let
+		    cleaned = Text.Select(Texto, {"A".."Z","a".."z","0".."9"})         
+		in
+		    cleaned
+		```
+	lineageTag: 015cea3b-9d7b-44ca-af91-518eda361513
+	queryGroup: System
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression 'Items Knihy' =
+		let
+		    Source = #"Items Registry",
+		    #"Sorted Rows" = Table.Sort(Source,{{"DOTLAČ", Order.Ascending}}),
+		    Buffer = Table.Buffer(#"Sorted Rows"),
+		    #"Removed Other Columns" = Table.SelectColumns(Buffer,{"Rok", "Nazov", "Pôvodný názov", "Autor", "ISBN kniha", "Žáner", "Kniha Id"}),
+		    #"Unpivoted Only Selected Columns" = Table.Unpivot(#"Removed Other Columns", {"ISBN kniha"}, "Attribute", "Value"),
+		    #"Filtered Rows" = Table.SelectRows(#"Unpivoted Only Selected Columns", each [Value] <> null and [Value] <> ""),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"Value", type text}}),
+		    #"Invoked Custom Function1" = Table.AddColumn(#"Changed Type", "sku", each fxClean([Value])),
+		    #"Removed Columns" = Table.RemoveColumns(#"Invoked Custom Function1",{"Value"}),
+		    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","ISBN kniha","Book",Replacer.ReplaceText,{"Attribute"}),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","ISBN ","",Replacer.ReplaceText,{"Attribute"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value1",{{"Attribute", "Type"}, {"Žáner", "Genre"}, {"Autor", "Author"}, {"Pôvodný názov", "Name orig"}, {"Nazov", "Name"}}),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns",{"Rok", "Name", "Name orig", "Author", "Genre", "Kniha Id", "Type", "sku"}),
+		    #"Changed Type3" = Table.TransformColumnTypes(#"Removed Other Columns1",{{"sku", type text}, {"Name", type text}, {"Name orig", type text}, {"Author", type text}, {"Genre", type text}, {"Type", type text}}),
+		    #"Replaced Value4" = Table.ReplaceValue(#"Changed Type3"," DOTLAČ","",Replacer.ReplaceText,{"Name"}),
+		    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4"," dotlač","",Replacer.ReplaceText,{"Name"}),
+		    #"Invoked Custom Function" = Table.AddColumn(#"Replaced Value5", "rawname", each fxRawname([Name])),
+		    #"Removed Duplicates" = Table.Distinct(#"Invoked Custom Function", {"sku"}),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Removed Duplicates",{{"Name", "name"}, {"Type", "Item Type"}}),
+		    #"Added Custom" = Table.AddColumn(#"Renamed Columns1", "_source", each "a_knihy"),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"rawname", type text}, {"_source", type text}}),
+		    #"Removed Other Columns2" = Table.SelectColumns(#"Changed Type1",{"Rok", "name", "Name orig", "Author", "Genre", "Kniha Id", "Item Type", "sku", "rawname", "_source"}),
+		    #"Replaced Value2" = Table.ReplaceValue(#"Removed Other Columns2","Book","Books",Replacer.ReplaceText,{"Item Type"}),
+		    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Ebook","Ebooks",Replacer.ReplaceText,{"Item Type"}),
+		    #"Renamed Columns2" = Table.RenameColumns(#"Replaced Value3",{{"Rok", "Year Published"}}),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns2",{{"Year Published", Int64.Type}})
+		in
+		    #"Changed Type2"
+	lineageTag: 358585be-f770-49eb-abf5-45b36f997592
+	queryGroup: Google
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Items Hist' =
+		let
+		    Source = SharePoint.Contents(Sharepoint),
+		    Documents = Source{[Name="Documents"]}[Content],
+		    _data = Documents{[Name="_data"]}[Content],
+		    #"Tatran_mapping xlsx" = _data{[Name="Tatran_mapping.xlsx"]}[Content],
+		    #"Imported Excel" = Excel.Workbook(#"Tatran_mapping xlsx"),
+		    stockhist_Table = #"Imported Excel"{[Item="stockhist",Kind="Table"]}[Data],
+		    #"Invoked Custom Function" = Table.AddColumn(stockhist_Table, "sku clean", each fxClean([sku])),
+		    #"Added Custom" = Table.AddColumn(#"Invoked Custom Function", "rawname", each fxRawname([name])),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"sku"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"sku clean", "sku"}}),
+		    #"Added Custom1" = Table.AddColumn(#"Renamed Columns", "_source", each "d_histstock"),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom1",{{"name", type text}, {"sku", type text}, {"rawname", type text}, {"_source", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 93ccbf73-9e25-4be2-8a9d-d514c3ed191a
+	queryGroup: Mappings
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Exchange Rate Date Max' =
+		let
+		    Source = #"Exchange Rates",
+		    #"Calculated Latest" = List.Max(Source[date])
+		in
+		    #"Calculated Latest"
+	lineageTag: fd6f089e-959b-4af9-909a-25a2b8e72d4f
+	queryGroup: System
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Date
+
+expression 'Exchange Rate Max' =
+		let
+		    Source = #"Exchange Rates",
+		    #"Sorted Rows" = Table.Sort(Source,{{"date", Order.Descending}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Sorted Rows", each [date] = #"Exchange Rate Date Max"),
+		    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each ([currency] = "CZK"))
+		in
+		    #"Filtered Rows1"
+	lineageTag: db5ace77-98fc-4e44-824c-cdec764af24b
+	queryGroup: System
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Invoices MRP' =
+		let
+		    tableSK = Sql.Database(#"Server", #"Client"),
+		    dbo_SFAPI1 = tableSK{[Schema="dbo",Item="SFAPI"]}[Data],
+		    #"Filtered Rows" = Table.SelectRows(dbo_SFAPI1, each [Invoice.accounting_date] <= #datetime(2019, 12, 31, 0, 0, 0)),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"Invoice.id", "Invoice.invoice_no", "Invoice.variable", "Invoice.invoice_currency", "Invoice.exchange_rate", "Invoice.amount", "Invoice.vat", "Invoice.created", "Invoice.accounting_date", "Invoice.due", "Client.ico"}),
+		    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"Client.ico"}, Clients, {"ico"}, "Clients", JoinKind.LeftOuter),
+		    #"Expanded Clients" = Table.ExpandTableColumn(#"Merged Queries", "Clients", {"id"}, {"Clients.id"}),
+		    #"Removed Duplicates" = Table.Distinct(#"Expanded Clients", {"Invoice.id"}),
+		    #"Demoted Headers" = Table.DemoteHeaders(#"Removed Duplicates"),
+		    #"Transposed Table" = Table.Transpose(#"Demoted Headers"),
+		    #"Replaced Value" = Table.ReplaceValue(#"Transposed Table","Invoice.","",Replacer.ReplaceText,{"Column1"}),
+		    #"Transposed Table1" = Table.Transpose(#"Replaced Value"),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Transposed Table1", [PromoteAllScalars=true]),
+		    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers",{{"Clients.id", "client_id"}}),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns",{"id", "invoice_no", "variable", "invoice_currency", "exchange_rate", "amount", "vat", "created", "accounting_date", "due", "client_id"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns1",{{"id", type text}, {"invoice_no", type text}, {"variable", type text}, {"invoice_currency", type text}, {"client_id", type text}, {"exchange_rate", type number}, {"amount", type number}, {"vat", type number}, {"created", type date}, {"accounting_date", type date}, {"due", type date}}),
+		    #"Added Custom" = Table.AddColumn(#"Changed Type", "idMRP", each "mrp"&[id]),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"id"}),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"idMRP", "id"}}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns1",{{"id", type text}})
+		in
+		    #"Changed Type1"
+	lineageTag: 7acbb721-5559-4130-b490-8d084f4bf917
+	queryGroup: SQL
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Invoices Items MRP' =
+		let
+		    tableSK = Sql.Database(#"Server", #"Client"),
+		    dbo_SFAPI_Detail1 = tableSK{[Schema="dbo",Item="SFAPI_Detail"]}[Data],
+		    #"Removed Other Columns" = Table.SelectColumns(dbo_SFAPI_Detail1,{"Invoice.id", "InvoiceItem.name", "InvoiceItem.description", "InvoiceItem.quantity", "InvoiceItem.unit", "InvoiceItem.unit_price", "InvoiceItem.tax", "InvoiceItem.discount", "InvoiceItem.sku.NEW"}),
+		    #"Demoted Headers" = Table.DemoteHeaders(#"Removed Other Columns"),
+		    #"Transposed Table" = Table.Transpose(#"Demoted Headers"),
+		    #"Replaced Value" = Table.ReplaceValue(#"Transposed Table","InvoiceItem.","",Replacer.ReplaceText,{"Column1"}),
+		    #"Transposed Table1" = Table.Transpose(#"Replaced Value"),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Transposed Table1", [PromoteAllScalars=true]),
+		    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers",{{"Invoice.id", "invoice_id"}, {"sku.NEW", "sku"}}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"invoice_id", type text}, {"name", type text}, {"description", type text}, {"unit", type text}, {"sku", type text}, {"quantity", type number}, {"unit_price", type number}, {"tax", type number}, {"discount", type number}}),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Changed Type",null,"not defined",Replacer.ReplaceValue,{"description"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Replaced Value1", each [quantity] <> null and [quantity] <> ""),
+		    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "invoice_idMRP", each "mrp" & [invoice_id]),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"invoice_id"}),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"invoice_idMRP", "invoice_id"}}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns1",{{"invoice_id", type text}}),
+		    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "exchange_rate", each 1),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"exchange_rate", type number}}),
+		    #"Merged Queries" = Table.NestedJoin(#"Changed Type2", {"invoice_id"}, #"Invoices MRP", {"id"}, "Invoices MRP", JoinKind.LeftOuter),
+		    #"Expanded Invoices MRP" = Table.ExpandTableColumn(#"Merged Queries", "Invoices MRP", {"invoice_no"}, {"invoice_no"}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Expanded Invoices MRP", each [invoice_no] <> null and [invoice_no] <> ""),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Filtered Rows1",{"invoice_no"})
+		in
+		    #"Removed Columns1"
+	lineageTag: b6c202f6-5889-4ff5-bada-e9e75f0f3852
+	queryGroup: SQL
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Expenses Items' =
+		let
+		    tableSK = Sql.Database(#"Server", #"Client"),
+		    sfa_expenses = tableSK{[Schema="sfa",Item="expenses"]}[Data],
+		    #"Removed Other Columns" = Table.SelectColumns(sfa_expenses,{"id", "type", "currency", "exchange_rate", "country_exchange_rate", "ExpenseItem"}),
+		    #"Parsed JSON" = Table.TransformColumns(#"Removed Other Columns",{{"ExpenseItem", Json.Document}}),
+		    #"Expanded ExpenseItem" = Table.ExpandListColumn(#"Parsed JSON", "ExpenseItem"),
+		    #"Expanded ExpenseItem1" = Table.ExpandRecordColumn(#"Expanded ExpenseItem", "ExpenseItem", {"id", "type", "name", "description", "quantity", "unit", "unit_price", "tax", "unit_total", "total", "stock_item_id", "discount", "discount_description", "ordernum"}, {"id.1", "type.1", "name", "description", "quantity", "unit", "unit_price", "tax", "unit_total", "total", "stock_item_id", "discount", "discount_description", "ordernum"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Expanded ExpenseItem1",{{"id.1", "item id"}, {"type.1", "item type"}}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"item id", type number}, {"item type", type text}, {"name", type text}, {"description", type text}, {"quantity", type number}, {"unit_price", type number}, {"tax", type number}, {"unit_total", type number}, {"total", type number}, {"discount", type number}, {"stock_item_id", type text}, {"discount_description", type text}, {"ordernum", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: c4451d11-6f72-42b7-9d39-8f458df93d6e
+	queryGroup: SQL
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Email = "objednavky@slovtatran.sk" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 7aed37de-61d6-45ea-a20e-8d53aa3d2e5c
+	queryGroup: System
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression APIKey = "86d5b2f0dfa119b05abc92388e8ea889" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: e197e936-495f-4031-9464-7d4ac0dbe65d
+	queryGroup: System
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'Categories Mapping' =
+		let
+		    Source = SharePoint.Contents(Sharepoint),
+		    Documents = Source{[Name="Documents"]}[Content],
+		    _data = Documents{[Name="_data"]}[Content],
+		    #"Tatran_mapping xlsx" = _data{[Name="Tatran_mapping.xlsx"]}[Content],
+		    #"Imported Excel" = Excel.Workbook(#"Tatran_mapping xlsx"),
+		    expenses_Table = #"Imported Excel"{[Item="expenses",Kind="Table"]}[Data]
+		in
+		    expenses_Table
+	lineageTag: b74d3d80-299f-48d8-8997-3d093cc87b49
+	queryGroup: Mappings
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression GoogleBigQuery =
+		let
+		    Source = GoogleBigQuery.Database([
+		        BillingProject="onetribe-476108"
+		    ]),
+		    #"onetribe-476108" = Source{[Name="onetribe-476108"]}[Data],
+		    tatransk_Schema = #"onetribe-476108"{[Name="tatransk",Kind="Schema"]}[Data]
+		in
+		    tatransk_Schema
+	lineageTag: 90683dca-3194-42d4-9ad2-05e7c1bd053e
+	queryGroup: BigQuery
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Accounting =
+		let
+		    Source = SharePoint.Contents(Sharepoint),
+		    Documents = Source{[Name="Documents"]}[Content],
+		    _data = Documents{[Name="_data"]}[Content],
+		    Accounting = _data{[Name="Accounting"]}[Content]
+		in
+		    Accounting
+	lineageTag: 63e9149b-4311-4688-a1ac-e45b2e47150c
+	queryGroup: Accounting
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 2023 =
+		let
+		    Source = SharePoint.Contents(Sharepoint),
+		    Documents = Source{[Name="Documents"]}[Content],
+		    _data = Documents{[Name="_data"]}[Content],
+		    Accounting = _data{[Name="Accounting"]}[Content],
+		    #"Tatran_Accounting_2022_2023 xlsx1" = Accounting{[Name="Tatran_Accounting_2022_2023.xlsx"]}[Content],
+		    #"Imported Excel Workbook" = Excel.Workbook(#"Tatran_Accounting_2022_2023 xlsx1"),
+		    NAV_Sheet = #"Imported Excel Workbook"{[Item="NAV",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(NAV_Sheet, [PromoteAllScalars=true]),
+		    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers",{{"Dátum zaúčtovania", "Date Accounting"}, {"Dátum DPH", "Date Tax"}, {"Typ dokladu", "Document Type"}, {"Číslo dokladu", "Document Number"}, {"Číslo externého dokladu", "External Number"}, {"Číslo účtu", "Account Id"}, {"Popis", "Description"}, {"Kategória", "Expense Category"}, {"Čiastka", "Amount"}, {"Číslo položky", "Journal Line Id"}, {"Typ všeobecného zaúčtovania", "Transaction Type"}, {"Číslo protiúčtu", "Account Id 2"}}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"Date Accounting", "Date Tax", "Document Type", "Document Number", "External Number", "Account Id", "Description", "Transaction Type", "Amount", "Account Id 2", "Journal Line Id"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"Date Accounting", type date}, {"Date Tax", type date}, {"Amount", type number}, {"Journal Line Id", type text}}),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{{"Account Id 2", "Contact Id"}})
+		in
+		    #"Renamed Columns1"
+	lineageTag: 306eb621-f8e2-4874-aa72-22a855afc31f
+	queryGroup: Accounting
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression '2024 base' =
+		let
+		    Source = SharePoint.Contents(Sharepoint),
+		    Documents = Source{[Name="Documents"]}[Content],
+		    _data = Documents{[Name="_data"]}[Content],
+		    Accounting = _data{[Name="Accounting"]}[Content],
+		    #"Tatran_Accounting_2024 xlsx1" = Accounting{[Name="Tatran_Accounting_2024.xlsx"]}[Content],
+		    #"Imported Excel Workbook" = Excel.Workbook(#"Tatran_Accounting_2024 xlsx1"),
+		    #"BMD 01-1224_Sheet" = #"Imported Excel Workbook"{[Item="BMD 01-1224",Kind="Sheet"]}[Data],
+		    #"Removed Top Rows" = Table.Skip(#"BMD 01-1224_Sheet",3),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+		    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers",{{"Firma", "Contact Id"}, {"Účet č.", "Account Dr"}, {"Protiúčet č.", "Account Cr"}, {"ÚS", "Document Type"}, {"Doklad – č.", "Document Number"}, {"Dátum dokl.", "Date Accounting"}, {"Text", "Description"}, {"Má dať", "Amount Dr"}, {"Dal", "Amount Cr"}}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"Contact Id", "Account Dr", "Document Type", "Document Number", "Date Accounting", "Description", "Amount Dr", "Amount Cr"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"Contact Id", type text}, {"Account Dr", type text}, {"Document Type", type text}, {"Document Number", type text}, {"Amount Dr", type number}, {"Amount Cr", type number}}),
+		    #"Added Custom" = Table.AddColumn(#"Changed Type", "Amount", each (if [Amount Dr] = null then 0 else [Amount Dr]) + (if [Amount Cr] = null then 0 else [Amount Cr])),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Added Custom",{"Contact Id", "Account Dr", "Document Type", "Document Number", "Date Accounting", "Description", "Amount"}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Other Columns1",{{"Amount", type number}, {"Date Accounting", type date}}),
+		    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "Account Id", each Text.End("0" & [Account Dr],6)),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom1",{"Account Dr"}),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Removed Columns",{{"Account Id", type text}})
+		in
+		    #"Changed Type2"
+	lineageTag: 73ea24d2-8248-4b29-8995-9b489b32444a
+	queryGroup: Accounting
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression '2025 base' =
+		let
+		    Source = SharePoint.Contents(Sharepoint),
+		    Documents = Source{[Name="Documents"]}[Content],
+		    _data = Documents{[Name="_data"]}[Content],
+		    Accounting = _data{[Name="Accounting"]}[Content],
+		    #"Tatran_Accounting_2025 xlsx1" = Accounting{[Name="Tatran_Accounting_2025.xlsx"]}[Content],
+		    #"Imported Excel Workbook" = Excel.Workbook(#"Tatran_Accounting_2025 xlsx1"),
+		    Sheet1_Sheet = #"Imported Excel Workbook"{[Item="Sheet1",Kind="Sheet"]}[Data],
+		    #"Removed Top Rows" = Table.Skip(Sheet1_Sheet,3),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+		    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers",{{"Firma", "Contact Id"}, {"Účet č.", "Account Dr"}, {"Protiúčet č.", "Account Cr"}, {"ÚS", "Document Type"}, {"Doklad – č.", "Document Number"}, {"Dátum dokl.", "Date Accounting"}, {"Text", "Description"}, {"Má dať", "Amount Dr"}, {"Dal", "Amount Cr"}}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"Contact Id", "Account Dr", "Document Type", "Document Number", "Date Accounting", "Description", "Amount Dr", "Amount Cr"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"Contact Id", type text}, {"Account Dr", type text}, {"Document Type", type text}, {"Document Number", type text}, {"Amount Dr", type number}, {"Amount Cr", type number}}),
+		    #"Added Custom" = Table.AddColumn(#"Changed Type", "Amount", each (if [Amount Dr] = null then 0 else [Amount Dr]) + (if [Amount Cr] = null then 0 else [Amount Cr])),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Added Custom",{"Contact Id", "Account Dr", "Document Type", "Document Number", "Date Accounting", "Description", "Amount"}),
+		    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Other Columns1",{{"Amount", type number}, {"Date Accounting", type date}}),
+		    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "Account Id", each Text.End("0" & [Account Dr],6)),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom1",{"Account Dr"}),
+		    #"Changed Type2" = Table.TransformColumnTypes(#"Removed Columns",{{"Account Id", type text}})
+		in
+		    #"Changed Type2"
+	lineageTag: 92432d20-3c01-44ab-bafd-c08d15e100f8
+	queryGroup: Accounting
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression '2025 TB' =
+		let
+		    Source = SharePoint.Contents(Sharepoint),
+		    Documents = Source{[Name="Documents"]}[Content],
+		    _data = Documents{[Name="_data"]}[Content],
+		    Accounting = _data{[Name="Accounting"]}[Content],
+		    #"2000001_Tatran_HK_2025 xlsx1" = Accounting{[Name="2000001_Tatran_HK_2025.xlsx"]}[Content],
+		    #"Imported Excel Workbook" = Excel.Workbook(#"2000001_Tatran_HK_2025 xlsx1"),
+		    Sheet1_Sheet = #"Imported Excel Workbook"{[Item="Sheet1",Kind="Sheet"]}[Data],
+		    #"Removed Top Rows" = Table.Skip(Sheet1_Sheet,3),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Firma", Int64.Type}, {"FIÚČ", Int64.Type}, {"Účet č.", Int64.Type}, {"Názov účtu", type text}, {"PS", type number}, {"Obrat MD 1 - 3/25", type number}, {"Obrat DAL 1 - 3/25", type number}, {"Zostatok 1 - 3/25", type number}}),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Účet č.", "Názov účtu"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Other Columns", "Account Id", each Text.End("0" & Number.ToText([#"Účet č."]),6)),
+		    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"Názov účtu", "Account Name"}}),
+		    #"Inserted First Characters" = Table.AddColumn(#"Renamed Columns", "Account Map", each Text.Start([Account Id], 3), type text),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Inserted First Characters",{"Account Map", "Account Id", "Account Name"}),
+		    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns1", {"Account Id"})
+		in
+		    #"Removed Duplicates"
+	lineageTag: ba3883d3-af50-4ee2-acbd-856c741757ff
+	queryGroup: Accounting
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'SQL Support' =
+		let
+		    tableSK = Sql.Database(#"Server", "_support")
+		in
+		    tableSK
+	lineageTag: 57c28cf5-b167-424e-9649-804ad3d5b5fb
+	queryGroup: Mappings
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

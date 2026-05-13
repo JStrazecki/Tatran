@@ -1,0 +1,138 @@
+/// _AI: Fact Table: Item inventory quantities and value per location and date
+table 'Items Balances'
+	lineageTag: f144ca77-011f-4991-b1c6-a6aa9ef76e60
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 75695b35-ddb7-4ece-a4c8-8271775be0da
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: stock quantity 
+	column 'Inv Qty'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3531dbfe-b867-43c0-96bd-55c71570e615
+		summarizeBy: sum
+		sourceColumn: Inv Qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column changed_at
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 231f0f9f-ce4c-4d34-a6f5-9f825f96351e
+		summarizeBy: none
+		sourceColumn: changed_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// _AI: Inventory location
+	column Warehouse
+		dataType: string
+		lineageTag: 693e9b89-d772-4e52-b9ac-81e958a5c50b
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: c3b7dc61-ac86-4584-b26b-d51769a906ef
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: snapshot date
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 94405ec7-7050-48b8-bcbd-32dd219c9ad7
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// _AI: Item Unit cost based on full historical production cycle
+	column 'Unit Cost'
+		dataType: double
+		lineageTag: 2b5bf128-8768-4c18-b480-221603b53a9d
+		summarizeBy: sum
+		sourceColumn: Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// _AI: Item Unit cost based on last production cycle
+	column 'Last Unit Cost'
+		dataType: double
+		lineageTag: 31a00ae0-9f7f-4dc7-ae13-94ebd148c073
+		summarizeBy: sum
+		sourceColumn: Last Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// _AI: item stock value based on full historical unit price 
+	column 'Inv Cost Full'
+		dataType: double
+		formatString: #,0
+		lineageTag: 41ae1758-7265-4efa-9337-18d3e958ec3e
+		summarizeBy: sum
+		sourceColumn: Inv Cost Full
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// _AI: item stock value based on last unit price 
+	column 'Inv Cost Last'
+		dataType: double
+		lineageTag: a76dba1e-776a-4f51-b565-b8fd870e5a30
+		summarizeBy: sum
+		sourceColumn: Inv Cost Last
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Items Balances' = m
+		mode: import
+		queryGroup: SQL
+		source =
+				let
+				    Source = Table.Combine({mag_stock, mag_stock_period}),
+				    #"Changed Type3" = Table.TransformColumnTypes(Source,{{"changed_at", type date}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type3", {"sku", "changed_at", "source"}),
+				    #"Invoked Custom Function" = Table.AddColumn(#"Removed Duplicates", "sku clean", each fxClean([sku])),
+				    #"Removed Columns" = Table.RemoveColumns(#"Invoked Custom Function",{"sku"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"sku clean", "sku"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"sku", type text}}),
+				    #"Extracted Date" = Table.TransformColumns(#"Changed Type",{{"changed_at", DateTime.Date, type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Extracted Date", "Date", each Date.AddDays([changed_at],-1)),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Date", type date}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type1", {"sku"}, #"Items Pricing", {"sku"}, "Items Pricing", JoinKind.LeftOuter),
+				    #"Expanded Items Pricing" = Table.ExpandTableColumn(#"Merged Queries", "Items Pricing", {"Currency", "Last Unit Cost", "Last Unit Cost EUR", "Production Cost per Unit", "Production Cost per Unit EUR"}, {"Currency", "Last Unit Cost", "Last Unit Cost EUR", "Production Cost per Unit", "Production Cost per Unit EUR"}),
+				    #"Added Custom1" = Table.AddColumn(#"Expanded Items Pricing", "Inv Cost Full", each [qty]*[Production Cost per Unit EUR]),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "Inv Cost Last", each [qty]*[Last Unit Cost EUR]),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Custom2",{{"Production Cost per Unit", "Unit Cost"}, {"qty", "Inv Qty"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Inv Cost Last", type number}, {"Inv Cost Full", type number}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type2",{{"source", "Warehouse"}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns2",{"id", "sku", "Warehouse", "changed_at", "Date", "Inv Qty", "Unit Cost", "Last Unit Cost", "Inv Cost Full", "Inv Cost Last"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

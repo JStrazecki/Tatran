@@ -1,0 +1,309 @@
+table 'Items Pricing'
+	lineageTag: 31c3a6d3-236f-4183-8cc7-d40172d92591
+
+	column sku
+		dataType: string
+		lineageTag: 4e7aa4dc-cb6f-49bb-a2b8-4ed2da5e8456
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Min Poradie'
+		dataType: string
+		lineageTag: e3ffebba-1b71-42b3-885f-e282e67ae5c7
+		summarizeBy: none
+		sourceColumn: Min Poradie
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Production Cost'
+		dataType: double
+		lineageTag: 0036ae3f-bf43-4220-bc05-983aeb5395a7
+		summarizeBy: sum
+		sourceColumn: Production Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Min Unit Cost'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1cde0264-7b94-4e92-9915-7fd059756702
+		summarizeBy: sum
+		sourceColumn: Min Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Max Unit Cost'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d6c63c6e-fb45-44ee-b434-7a120539babb
+		summarizeBy: sum
+		sourceColumn: Max Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Print Cost'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7732c74d-0627-4466-bd8d-3c3cdb90d003
+		summarizeBy: sum
+		sourceColumn: Print Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOCwoVAT
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e3e612fe-8641-485f-a77d-64d97a6a14bc
+		summarizeBy: sum
+		sourceColumn: MOCwoVAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Commission'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bc348dc9-8dd1-4cfc-8c0d-ff53176344be
+		summarizeBy: sum
+		sourceColumn: % Commission
+
+		annotation SummarizationSetBy = Automatic
+
+	column Advance
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0eaee4ed-5920-47a1-bf0c-5092e5d3bfb2
+		summarizeBy: sum
+		sourceColumn: Advance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rok Vydania'
+		dataType: double
+		formatString: 0
+		lineageTag: 60057fa7-40c3-46e4-9e86-89df1c13901e
+		summarizeBy: sum
+		sourceColumn: Rok Vydania
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Unit Cost'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 587b9162-3996-40eb-b7d4-f4347adca8a8
+		summarizeBy: sum
+		sourceColumn: Last Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty Total'
+		dataType: double
+		formatString: #,0
+		lineageTag: 3eb08369-88a1-4132-ab64-5ed48b80173d
+		summarizeBy: sum
+		sourceColumn: Qty Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Production Cost per Unit'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9e97f23b-9e4e-4f4d-b517-5c57aa97b599
+		summarizeBy: sum
+		sourceColumn: Production Cost per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Validity
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d859c227-27b7-4fcb-a29e-2f3e81334180
+		summarizeBy: none
+		sourceColumn: Validity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Currency
+		dataType: string
+		lineageTag: 1d0fb875-6e7c-4049-85e6-055e67dfdde1
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column eurecb
+		dataType: double
+		lineageTag: fbf0cf8b-8fc8-4aca-b2a1-74288613c730
+		summarizeBy: sum
+		sourceColumn: eurecb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Last Unit Cost EUR'
+		dataType: double
+		lineageTag: 9465985d-b27f-4abd-ac6e-bb40856f1796
+		summarizeBy: sum
+		sourceColumn: Last Unit Cost EUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Production Cost per Unit EUR'
+		dataType: double
+		lineageTag: d9255c86-bbb8-4923-9d4a-3f8dd367c828
+		summarizeBy: sum
+		sourceColumn: Production Cost per Unit EUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Production Cost EUR'
+		dataType: double
+		formatString: #,0
+		lineageTag: c0c28cdd-e47c-48e5-a90a-a44426871324
+		summarizeBy: sum
+		sourceColumn: Production Cost EUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Advance EUR'
+		dataType: double
+		lineageTag: 84bd4bfa-5685-457e-870e-d22ff93a354e
+		summarizeBy: sum
+		sourceColumn: Advance EUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Items Pricing' = m
+		mode: import
+		queryGroup: Outputs
+		source =
+				let
+				    // Use your existing query/table named "Pricing"
+				    Source = #"Items Pricing Detail",
+				    #"Filtered Rows" = Table.SelectRows(Source, each [SKU] <> null and [SKU] <> ""),
+				    #"Uppercased Text" = Table.TransformColumns(#"Filtered Rows",{{"MENA", Text.Upper, type text}}),
+				
+				    // Group by SKU and compute all required aggregates
+				    Grouped =
+				        Table.Group(
+				            #"Uppercased Text",
+				            {"SKU"},
+				            {
+				                // MIN(Pricing[Poradie v čase])
+				                {"Min Poradie",
+				                    each List.Min(List.RemoveNulls(Table.Column(_, "Poradie v čase"))),
+				                    type nullable number},
+				
+				                // SUM(Pricing[NÁKLAD])
+				                {"Total Qty",
+				                    each List.Sum(List.RemoveNulls(Table.Column(_, "NÁKLAD"))),
+				                    type nullable number},
+				
+				                // Min([Curency])
+				                {"Currency",
+				                    each List.Min(List.RemoveNulls(Table.Column(_, "MENA"))),
+				                    type nullable text},
+				
+				                // SUM(Pricing[.Total Cost])
+				                {"Production Cost",
+				                    each List.Sum(List.RemoveNulls(Table.Column(_, "Total Cost"))),
+				                    type nullable number},
+				
+				                // MIN/MAX(Pricing[NÁKLAD NA TITUL/KS])
+				                {"Min Unit Cost",
+				                    each List.Min(List.RemoveNulls(Table.Column(_, "NÁKLAD NA TITUL/KS"))),
+				                    type nullable number},
+				                {"Max Unit Cost",
+				                    each List.Max(List.RemoveNulls(Table.Column(_, "NÁKLAD NA TITUL/KS"))),
+				                    type nullable number},
+				
+				                // MIN(Pricing[TLAČ/KS])
+				                {"Print Cost",
+				                    each List.Min(List.RemoveNulls(Table.Column(_, "TLAČ/KS"))),
+				                    type nullable number},
+				
+				                // MAX(Pricing[MOC BEZ DPH])
+				                {"MOCwoVAT",
+				                    each List.Max(List.RemoveNulls(Table.Column(_, "MOC BEZ DPH"))),
+				                    type nullable number},
+				
+				                // MAX(Pricing[PROVÍZA])
+				                {"% Commission",
+				                    each List.Max(List.RemoveNulls(Table.Column(_, "PROVÍZA"))),
+				                    type nullable number},
+				
+				                // -SUM(Pricing[ZÁLOHA ZA PRÁVA])
+				                {"Advance",
+				                    each - List.Sum(List.RemoveNulls(Table.Column(_, "ZÁLOHA ZA PRÁVA"))),
+				                    type nullable number},
+				
+				                // MIN(Pricing[ROK])
+				                {"Rok Vydania",
+				                    each List.Min(List.RemoveNulls(Table.Column(_, "ROK"))),
+				                    type nullable number},
+				
+				                // MAX(Pricing[Platnosť zmluvy])
+				                {"Validity",
+				                    each List.Max(List.RemoveNulls(Table.Column(_, "Validity"))),
+				                    type nullable date},
+				
+				                // CALCULATE(MIN(TLAČ/KS), TOPN(1, ..., [ROK] DESC)) per SKU
+				                // -> latest year with nonblank TLAČ/KS, then MIN TLAČ/KS within that year
+				                {"Last Unit Cost",
+				                    each
+				                        let
+				                            NonBlank = Table.SelectRows(_, each [#"TLAČ/KS"] <> null),
+				                            LatestYear =
+				                                if Table.IsEmpty(NonBlank) then null else List.Max(NonBlank[ROK]),
+				                            RowsLatest =
+				                                if LatestYear = null
+				                                then #table({}, {})
+				                                else Table.SelectRows(NonBlank, each [ROK] = LatestYear),
+				                            LastCost =
+				                                if Table.IsEmpty(RowsLatest)
+				                                then null
+				                                else List.Min(RowsLatest[#"TLAČ/KS"])
+				                        in
+				                            LastCost,
+				                    type nullable number}
+				            }
+				        ),
+				    #"Renamed Columns" = Table.RenameColumns(Grouped,{{"SKU", "sku"}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns", {"Currency"}, #"Exchange Rate Max", {"currency"}, "Exchange Rate Max", JoinKind.LeftOuter),
+				    #"Expanded Exchange Rate Max" = Table.ExpandTableColumn(#"Merged Queries", "Exchange Rate Max", {"eurecb"}, {"eurecb"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Expanded Exchange Rate Max",null,1,Replacer.ReplaceValue,{"eurecb"}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Value", "Production Cost per Unit", each -Value.Divide([Production Cost],[Total Qty])),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Last Unit Cost EUR", each Value.Divide([Last Unit Cost],[eurecb])),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "Production Cost per Unit EUR", each Value.Divide([Production Cost per Unit],[eurecb])),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "Production Cost EUR", each Value.Divide([Production Cost],[eurecb])),
+				    #"Added Custom4" = Table.AddColumn(#"Added Custom3", "Advance EUR", each Value.Divide([Advance],[eurecb])),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom4",{{"Production Cost per Unit", type number}, {"Production Cost per Unit EUR", type number}, {"Last Unit Cost EUR", type number}, {"Production Cost EUR", type number}, {"Advance EUR", type number}}),
+				    #"Rounded Off5" = Table.TransformColumns(#"Changed Type",{{"Advance EUR", each Number.Round(_, 2), type number}}),
+				    #"Rounded Off2" = Table.TransformColumns(#"Rounded Off5",{{"Production Cost per Unit", each Number.Round(_, 2), type number}}),
+				    #"Rounded Off" = Table.TransformColumns(#"Rounded Off2",{{"Min Unit Cost", each Number.Round(_, 2), type number}}),
+				    #"Rounded Off1" = Table.TransformColumns(#"Rounded Off",{{"Max Unit Cost", each Number.Round(_, 2), type number}}),
+				    #"Rounded Off3" = Table.TransformColumns(#"Rounded Off1",{{"Last Unit Cost EUR", each Number.Round(_, 2), type number}, {"Production Cost per Unit EUR", each Number.Round(_, 2), type number}}),
+				    #"Rounded Off4" = Table.TransformColumns(#"Rounded Off3",{{"Production Cost EUR", each Number.Round(_, 2), type number}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Rounded Off4",{{"Min Poradie", type text}, {"% Commission", Percentage.Type}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type1",{{"Total Qty", "Qty Total"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

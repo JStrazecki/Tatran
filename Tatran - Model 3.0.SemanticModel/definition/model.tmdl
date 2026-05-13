@@ -1,0 +1,82 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup System
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Mappings
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Outputs
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup SQL
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Google
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup BigQuery
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup Accounting
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Server","Client","Sharepoint","Email","APIKey","Cutoff","_Refresh","fxLoadXLS","fxIsDigits","fxRawname","fxClean","_Measures","_Currency","_Denominator","_Period","_Scenario","_Date","Exchange Rates","Exchange Rate Date Max","_KPI","_Ratios","SQL Source","Clients","Invoices MRP","Invoices","Invoices Items","Invoices Items MRP","Items Invoices","Items Registry Stock","Expenses","Expenses Items","Expenses Categories","mag_stock","mag_stock_period","Items Balances","ClientMapping","Items Registry","Items Knihy","Items Registry Validity","Items Pricing Source","Items","Items Pricing","Items Pricing Detail","Items Hist","Channel","Items Warehouses","Exchange Rate Max","__def_Settings","Refresh","Categories Mapping","Items Registry Validity Errors","GoogleBigQuery","Marketing","Accounting","2023","2024 base","2025 base","Journal","2025 TB","Accounts","SQL Support","Mapping Stat","Mapping Custom","__def_Prompts"]
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table _Measures
+ref table _Currency
+ref table _Denominator
+ref table _Period
+ref table _Scenario
+ref table _Refresh
+ref table _Date
+ref table 'Exchange Rates'
+ref table _KPI
+ref table __def_Tables
+ref table __def_Columns
+ref table __def_Measures
+ref table __def_Relationships
+ref table Clients
+ref table Invoices
+ref table 'Invoices Items'
+ref table 'Items Balances'
+ref table 'Items Registry'
+ref table Items
+ref table Channel
+ref table 'Items Pricing Detail'
+ref table 'Items Pricing'
+ref table 'Items Warehouses'
+ref table Dimensions
+ref table __def_Settings
+ref table Refresh
+ref table Expenses
+ref table 'Expenses Categories'
+ref table 'Items Registry Validity Errors'
+ref table Marketing
+ref table Journal
+ref table Accounts
+ref table 'Mapping Stat'
+ref table 'Mapping Custom'
+ref table __def_Prompts
+
+ref cultureInfo en-US
+

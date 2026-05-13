@@ -1,0 +1,264 @@
+/// _AI: Dimensional Table: Supporting items registry with additional detail - to be used if necessary 
+table 'Items Registry'
+	lineageTag: 67f7400b-bce0-4b45-99e3-69aab6ac9385
+
+	/// _AI: reprint identifier
+	column DOTLAČ
+		dataType: string
+		lineageTag: e60d8508-6d6f-4934-bdb7-d10afa482039
+		summarizeBy: none
+		sourceColumn: DOTLAČ
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: year of edition
+	column Rok
+		dataType: string
+		lineageTag: 0a5c3301-e95e-45b6-b482-0d057bf8e392
+		summarizeBy: none
+		sourceColumn: Rok
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: name
+	column Nazov
+		dataType: string
+		lineageTag: 9496a86c-cdce-4a91-b4cd-bef045b7d3af
+		summarizeBy: none
+		sourceColumn: Nazov
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: date of edition or reprint
+	column 'Dátum vydania'
+		dataType: string
+		lineageTag: f511cc20-82ee-4a05-b287-3419ec712e79
+		summarizeBy: none
+		sourceColumn: Dátum vydania
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Original name - to be used for international market analysis
+	column 'Pôvodný názov'
+		dataType: string
+		lineageTag: 322faefb-6f8b-47f0-a43a-0b0eb698df2e
+		summarizeBy: none
+		sourceColumn: Pôvodný názov
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Author
+	column Autor
+		dataType: string
+		lineageTag: de99722c-f68f-4366-8763-b21c1cd5dd52
+		summarizeBy: none
+		sourceColumn: Autor
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: quantity printed per edition
+	column NÁKLAD
+		dataType: string
+		lineageTag: cb64d185-6842-4f17-a229-4956ad5c70bd
+		summarizeBy: none
+		sourceColumn: NÁKLAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TLAČ
+		dataType: string
+		lineageTag: e294d214-a4aa-4289-b4a7-e4db249441de
+		summarizeBy: none
+		sourceColumn: TLAČ
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: SKU for Book 
+	column 'ISBN kniha'
+		dataType: string
+		lineageTag: bb09c5c5-44e6-4083-ab65-467df6f05865
+		summarizeBy: none
+		sourceColumn: ISBN kniha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: SKU Ebook 
+	column 'ISBN Ebook'
+		dataType: string
+		lineageTag: c2ffb84b-b84c-4303-a34f-7ffe3cbe0832
+		summarizeBy: none
+		sourceColumn: ISBN Ebook
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Book genre
+	column Žáner
+		dataType: string
+		lineageTag: 61cfff38-0a14-4d6c-aeca-5a4199473ecf
+		summarizeBy: none
+		sourceColumn: Žáner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Edícia
+		dataType: string
+		lineageTag: 729ac42d-cfb7-461c-a13e-9b421bbf4b9d
+		summarizeBy: none
+		sourceColumn: Edícia
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Sales price
+	column CENA
+		dataType: string
+		lineageTag: 2f6e2212-56e3-4ba1-91e0-82d17872be20
+		summarizeBy: none
+		sourceColumn: CENA
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Sales price ebook
+	column 'CENA ebook'
+		dataType: string
+		lineageTag: a511d103-99e9-4e75-98dc-de8c7b5b2fe4
+		summarizeBy: none
+		sourceColumn: CENA ebook
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: page count
+	column 'Počet strán'
+		dataType: string
+		lineageTag: 13f6466a-5ec6-4da0-af1f-83ebde387f96
+		summarizeBy: none
+		sourceColumn: Počet strán
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: format
+	column Formát
+		dataType: string
+		lineageTag: e222d6e9-a9e0-4d46-b2e8-f66374008574
+		summarizeBy: none
+		sourceColumn: Formát
+
+		annotation SummarizationSetBy = Automatic
+
+	column Záloha
+		dataType: string
+		lineageTag: f593cc3f-7093-4e13-ad2b-401da753136b
+		summarizeBy: none
+		sourceColumn: Záloha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: rights / contract duration
+	column 'Platnosť zmluvy'
+		dataType: string
+		lineageTag: 4613fdc4-dba3-41c1-af0f-340887caa590
+		summarizeBy: none
+		sourceColumn: Platnosť zmluvy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stav '
+		dataType: string
+		lineageTag: 94ef0e5f-4707-407a-a373-572b1ffa0f4e
+		summarizeBy: none
+		sourceColumn: "Stav "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Royalties kniha'
+		dataType: string
+		lineageTag: ab33d00d-9a70-439b-8200-ae8dfa2c4efe
+		summarizeBy: none
+		sourceColumn: Royalties kniha
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Royalties ebook'
+		dataType: string
+		lineageTag: 8a6c73a8-84e2-4e81-b58e-f6dbea2e3496
+		summarizeBy: none
+		sourceColumn: Royalties ebook
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Royalties audiokniha'
+		dataType: string
+		lineageTag: 558a63fc-1b7c-44f6-be27-4e96f099770a
+		summarizeBy: none
+		sourceColumn: Royalties audiokniha
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: publisher
+	column Publisher
+		dataType: string
+		lineageTag: 362bb317-5d34-4f12-a62d-3da8a87c8ae7
+		summarizeBy: none
+		sourceColumn: Publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Agency
+	column Agentúra
+		dataType: string
+		lineageTag: cd9b3bd9-32bd-40f7-a3f2-72f0e3df0b46
+		summarizeBy: none
+		sourceColumn: Agentúra
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kontakt
+		dataType: string
+		lineageTag: de74898f-b0e9-41b5-bb44-a7b1ebf95eed
+		summarizeBy: none
+		sourceColumn: Kontakt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vytlacky
+		dataType: string
+		lineageTag: 4dfc5027-2fb3-4b5d-8f24-1c94c8af9ca8
+		summarizeBy: none
+		sourceColumn: Vytlacky
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grafika
+		dataType: string
+		lineageTag: a2bf84de-4d4a-40b0-87f3-5a142ab70e2c
+		summarizeBy: none
+		sourceColumn: Grafika
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kniha Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 43e052bb-f54f-41e5-a6df-183554bff5bf
+		summarizeBy: none
+		sourceColumn: Kniha Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Items Registry' = m
+		mode: import
+		queryGroup: Google
+		source =
+				let
+				    Source = GoogleSheets.Contents("https://docs.google.com/spreadsheets/d/1VQvx6PfiJLrEXsSkM7YrSMaNelzhPlK5UNTvvgsWzWM/"),
+				    #"TATRAN KNIHY_Table" = Source{[name="TATRAN KNIHY",ItemKind="Table"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"TATRAN KNIHY_Table", [PromoteAllScalars=true]),
+				    #"Sorted Rows" = Table.Sort(#"Promoted Headers",{{"Rok", Order.Ascending}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Sorted Rows", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "Kniha Id"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

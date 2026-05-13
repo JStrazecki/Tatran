@@ -1,0 +1,68 @@
+/// _AI: Dimension table:
+/// Scenario table to select between Actuals, Budget and Plan
+table _Scenario
+	lineageTag: 1fa4bab8-729c-4018-a4a1-2a0568fcebd3
+
+	column ID
+		dataType: double
+		lineageTag: 5d8d03be-dde9-480a-9b62-dd0d0118bbd9
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Scenario
+		dataType: string
+		lineageTag: acf6bbc2-76b3-456d-a0bd-6a0bf6ed5063
+		summarizeBy: none
+		sourceColumn: Scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scenario Desc'
+		dataType: string
+		lineageTag: 7b4c8166-f895-4f6f-a1b6-518199e20d3b
+		summarizeBy: none
+		sourceColumn: Scenario Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: double
+		lineageTag: 5a7b6383-1ca9-4be6-b829-2494f83cb8e3
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Scenario = m
+		mode: import
+		queryGroup: System
+		source = ```
+				let
+				    Source = #table(
+				 type table
+				    [
+				        #"ID"=number,
+				        #"Scenario"=text, 
+				        #"Scenario Desc"=text,
+				        #"Order"=number
+				    ], 
+				    {
+				        {1,"Actual", "Actual",1},
+				        {2,"Plan", "Plan",2},
+				        {3,"Projection", "Projection",3}
+				    }
+				)
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,149 @@
+/// _AI: Dimensional Table for Customers
+table Clients
+	lineageTag: 9e37100e-9ca4-4332-9ab5-3039f86aaaa2
+
+	column id
+		dataType: string
+		lineageTag: 97946b3a-2620-4a5c-af87-5ef21c5c30fa
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Customer name
+	column 'Client Name'
+		dataType: string
+		lineageTag: 9512785a-e1e2-4136-8c98-c46ed362c33f
+		summarizeBy: none
+		sourceColumn: Client Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Customer SK Business Registration ID (ICO)
+	column ico
+		dataType: string
+		lineageTag: fa4fa796-3fa4-4994-9d25-449750e3dc1b
+		summarizeBy: none
+		sourceColumn: ico
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Customer TAX ID
+	column dic
+		dataType: string
+		lineageTag: 9fadfa5d-48b9-41c2-9bde-b52fcf8f69a2
+		summarizeBy: none
+		sourceColumn: dic
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 1443e497-deeb-47f9-8c4d-1ad7537e9bc6
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: City of Customer
+	column City
+		dataType: string
+		lineageTag: 67052e1a-6b66-4af9-9b95-f00af85a09e2
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIP
+		dataType: string
+		lineageTag: 79a2744c-2f22-4962-a093-728d4aee9a8d
+		summarizeBy: none
+		sourceColumn: ZIP
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Country of Customer
+	column Country
+		dataType: string
+		lineageTag: 480313d1-146c-4916-8686-7f5ce9148b9a
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 36faceac-4127-4a0d-b9ea-9a4c057bb78c
+		summarizeBy: none
+		sourceColumn: created
+
+		annotation SummarizationSetBy = Automatic
+
+	column modified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 662d5620-a0d7-407e-95c0-91ccdc2cd1df
+		summarizeBy: none
+		sourceColumn: modified
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk
+		dataType: int64
+		formatString: 0
+		lineageTag: 99e093dc-f4f3-4e76-9e21-5cdca6f11f3b
+		summarizeBy: sum
+		sourceColumn: risk
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Customer VAT ID
+	column icdph
+		dataType: string
+		lineageTag: bc7f2155-157b-4e97-9525-68f16de728df
+		summarizeBy: none
+		sourceColumn: icdph
+
+		annotation SummarizationSetBy = Automatic
+
+	/// _AI: Customer grouping into main customers (sometimes joining two entities per customer if applicable) and other
+	column 'Client Group'
+		dataType: string
+		lineageTag: dd16bb3f-2f57-4bbb-a00e-3c7a96c78d5c
+		summarizeBy: none
+		sourceColumn: Client Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		isHidden
+		lineageTag: d8c4e19a-ad76-44a7-981b-577661c252dc
+		summarizeBy: none
+		sourceColumn: Channel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clients = m
+		mode: import
+		queryGroup: SQL
+		source =
+				let
+				    tableSK = Sql.Database(#"Server", #"Client"),
+				    sfa_clients1 = tableSK{[Schema="sfa",Item="clients"]}[Data],
+				    #"Added Custom" = Table.AddColumn(sfa_clients1, "icdph", each if [ic_dph] <> null and [ic_dph] <> "" then [ic_dph] else [dic]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"ic_dph"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Removed Columns",{"id", "name", "ico", "dic", "icdph", "address", "city", "zip", "country", "created", "modified", "risk"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"icdph"}, ClientMapping, {"ICDPH"}, "ClientMapping", JoinKind.LeftOuter),
+				    #"Expanded ClientMapping" = Table.ExpandTableColumn(#"Merged Queries", "ClientMapping", {"Client Group", "Channel"}, {"Client Group", "Channel"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded ClientMapping",{{"name", "Client Name"}, {"city", "City"}, {"country", "Country"}, {"address", "Address"}, {"zip", "ZIP"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

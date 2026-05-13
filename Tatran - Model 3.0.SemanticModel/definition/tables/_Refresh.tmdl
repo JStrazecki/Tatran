@@ -1,0 +1,27 @@
+/// _AI: Date last refreshed
+table _Refresh
+	lineageTag: 562312ae-617e-4e31-a062-84ab58ab19a4
+
+	column _Refresh
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 413908b2-beeb-4b87-a077-a9f8f257c8a7
+		summarizeBy: none
+		sourceColumn: _Refresh
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Refresh = m
+		mode: import
+		queryGroup: System
+		source =
+				let
+				    Source = #table(type table[Last Refresh=datetime], {{DateTime.LocalNow()}}),
+				    #"Last Refresh" = Source{0}[Last Refresh]
+				in
+				    #"Last Refresh"
+
+	annotation PBI_ResultType = DateTime
+
+	annotation PBI_NavigationStepName = Navigation
+

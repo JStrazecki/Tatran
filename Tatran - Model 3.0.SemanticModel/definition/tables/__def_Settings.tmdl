@@ -1,0 +1,55 @@
+table __def_Settings
+	isHidden
+	lineageTag: 15710f6b-4099-4887-8acc-abe5952ed783
+
+	column item
+		dataType: string
+		isHidden
+		lineageTag: 88b50f80-7f4e-4c65-a1ae-5ac779b5d817
+		summarizeBy: none
+		sourceColumn: item
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: string
+		isHidden
+		lineageTag: b10da09a-96ee-4d52-9584-6e589520d72e
+		summarizeBy: none
+		sourceColumn: value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		isHidden
+		lineageTag: 2475afd5-9f4b-4931-ae9f-466285da7ef3
+		summarizeBy: none
+		sourceColumn: description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition __def_Settings = m
+		mode: import
+		queryGroup: System
+		source =
+				let
+				    Source = Sql.Databases(Server),
+				    Database = Source{[Name=Client]}[Data],
+				    Settings = Database{[Schema="dbo",Item="_control_settings"]}[Data],
+				    #"Appended Query" = Table.Combine({Settings, Refresh})
+				in
+				    #"Appended Query"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,146 @@
+table 'Mapping Stat'
+	lineageTag: f0097247-99c1-45ef-a7ff-5f16f59aa29f
+
+	column Account
+		dataType: string
+		lineageTag: 183ae61a-3c5b-4328-809d-8aa244e3451c
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Name'
+		dataType: string
+		lineageTag: 86f0b4b9-6ffd-49b7-a7cd-f1b669b7fb6d
+		summarizeBy: none
+		sourceColumn: Account Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subclass No'
+		dataType: string
+		lineageTag: 3c666361-a094-48f9-afd7-3bf78939e79d
+		summarizeBy: none
+		sourceColumn: Subclass No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subclass
+		dataType: string
+		lineageTag: 64e1bc05-2213-49dd-ba21-51a22277e2a9
+		summarizeBy: none
+		sourceColumn: Subclass
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Class No'
+		dataType: string
+		lineageTag: ff19520f-d6a5-462f-b3e9-2b418a56b250
+		summarizeBy: none
+		sourceColumn: Class No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class
+		dataType: string
+		lineageTag: 584c87c0-c107-41de-9bcc-9a4c07952d56
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category No'
+		dataType: string
+		lineageTag: 469103a9-30a9-4287-9cd0-dcf9c73d3fd1
+		summarizeBy: none
+		sourceColumn: Category No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 3519ceda-ede8-4bb0-826e-a3d242d0d562
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column FS
+		dataType: string
+		lineageTag: e1ec9760-e92c-4269-a5a1-7e058675dc47
+		summarizeBy: none
+		sourceColumn: FS
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBITDA
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6111b60b-d68b-4298-9eec-b6348cb70276
+		summarizeBy: none
+		sourceColumn: EBITDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BS Category No'
+		dataType: string
+		lineageTag: 90a6ccd6-59b2-471a-9455-21124441dfe1
+		summarizeBy: none
+		sourceColumn: BS Category No
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BS Category'
+		dataType: string
+		lineageTag: 1cf8d497-5c88-4f6c-9384-a1d8ab0e5e1f
+		summarizeBy: none
+		sourceColumn: BS Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BS Class'
+		dataType: string
+		lineageTag: 86a19945-8a15-4fd2-b19d-5ce33ead2c14
+		summarizeBy: none
+		sourceColumn: BS Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BS Subclass'
+		dataType: string
+		lineageTag: 8040362f-d0c6-467c-9ac2-7d3425469203
+		summarizeBy: none
+		sourceColumn: BS Subclass
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'BS Account Name'
+		dataType: string
+		lineageTag: d735bbc4-423d-4d76-ad1e-67e4319086ae
+		summarizeBy: none
+		sourceColumn: BS Account Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cashflow
+		dataType: string
+		lineageTag: 619ab163-6cc1-45ea-aa41-5e31009d37b4
+		summarizeBy: none
+		sourceColumn: Cashflow
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Mapping Stat' = m
+		mode: import
+		queryGroup: Mappings
+		source =
+				let
+				    tableSK = Sql.Database(#"Server", "_support"),
+				    dbo__MappingSTATSK1 = tableSK{[Schema="dbo",Item="_MappingSTATSK"]}[Data]
+				in
+				    dbo__MappingSTATSK1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
